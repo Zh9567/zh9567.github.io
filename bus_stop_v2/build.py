@@ -27,8 +27,14 @@ def rows(z, name):
         for row in csv.DictReader(io.TextIOWrapper(f, "utf-8-sig"), skipinitialspace=True):
             yield {k.strip(): (v or "").strip() for k, v in row.items() if k}
 
-def read_feed(z):
-    routes = {r["route_id"]: (r.get("route_short_name") or r["route_id"], r.get("route_long_name", ""))
+def read_feed(z, feed):
+    if feed.endswith("rapid-bus-mrtfeeder"):
+        column = "route_long_name"
+    elif feed.startswith(("mybas-ipoh", "mybas-seremban")):
+        column = "route_id"
+    else:
+        column = "route_short_name"
+    routes = {r["route_id"]: (r.get(column) or r["route_id"], r.get("route_long_name", ""))
               for r in rows(z, "routes.txt")}
     trips = {t["trip_id"]: t["route_id"] for t in rows(z, "trips.txt")}
     served = {}
@@ -50,7 +56,7 @@ for key, feeds in MAPS.items():
     try:
         stops = []
         for feed in feeds:
-            stops += read_feed(fetch(feed))
+            stops += read_feed(fetch(feed), feed)
             time.sleep(10)                           # respect the API rate limit
         if not stops: raise ValueError("no served stops")
         with open(f"data/{key}.json", "w", encoding="utf-8") as f:
