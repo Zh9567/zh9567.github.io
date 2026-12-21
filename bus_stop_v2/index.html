@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malaysia bus stop viewer</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#102a2e;--bar:#0b5c63;--bus:#ffc82c}
+@media(prefers-color-scheme:dark){:root{--bg:#10242a;--ink:#e8f1f0}}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;font:15px Overpass,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:var(--bar);color:#fff;border-bottom:5px solid var(--bus)}
+h1{font-size:1.15rem;margin:0 auto 0 0}
+select,input{font:inherit;padding:6px 8px;border:0;border-radius:4px;background:var(--bg);color:var(--ink)}
+input{flex:1;max-width:280px;min-width:160px}
+#status{padding:4px 12px;font-size:.85rem}
+#map{flex:1}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink)}
+.stop+.stop{border-top:1px solid #8886;margin-top:8px;padding-top:8px}
+.route{display:inline-block;background:var(--bus);color:#102a2e;font-weight:700;border-radius:3px;padding:0 6px;margin:3px 3px 0 0}
+</style></head><body>
+<header><h1>Bus stop viewer</h1>
+<select id="area" aria-label="Choose a map"></select>
+<input id="q" type="search" list="hits" placeholder="Search stop name or code" aria-label="Search stops">
+<datalist id="hits"></datalist></header>
+<div id="status" role="status"></div><div id="map"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const AREAS={"klang-valley":"Klang Valley",penang:"Penang",kangar:"Kangar","alor-setar":"Alor Setar","kota-bharu":"Kota Bharu","kuala-terengganu":"Kuala Terengganu",ipoh:"Ipoh",seremban:"Seremban",melaka:"Melaka",johor:"Johor Bahru",kuching:"Kuching"};
+const NEAR=25; // metres: stops this close share one popup
+const $=id=>document.getElementById(id);
+const map=L.map("map",{preferCanvas:true}).setView([4,102],6);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© OpenStreetMap contributors | Data: data.gov.my'}).addTo(map);
+const layer=L.layerGroup().addTo(map);
+let stops=[],current;
+for(const [k,n] of Object.entries(AREAS)) $("area").add(new Option(n,k));
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function show(s){
+  const near=stops.filter(o=>map.distance([s[2],s[3]],[o[2],o[3]])<=NEAR);
+  near.sort((a,b)=>(b===s)-(a===s));
+  const html=near.map(([code,name,,,routes])=>`<div class="stop"><b>${esc(name)}</b><br><small>${esc(code)}</small><br>${routes.map(([a,b])=>`<span class="route" title="${esc(b)}">${esc(a)}</span>`).join("")}</div>`).join("");
+  L.popup({maxHeight:260}).setLatLng([s[2],s[3]]).setContent(html).openOn(map);
+}
+async function load(){
+  const key=AREAS[location.hash.slice(1)]?location.hash.slice(1):"klang-valley";
+  current=key; $("area").value=key; $("q").value=""; $("hits").replaceChildren();
+  layer.clearLayers(); map.closePopup(); stops=[];
+  $("status").textContent="Loading stops…";
+  try{
+    const r=await fetch(`data/${key}.json`,{cache:"no-cache"});
+    if(!r.ok) throw 0;
+    const d=await r.json();
+    if(key!==current) return;
+    stops=d.stops;
+    for(const s of stops) L.circleMarker([s[2],s[3]],{radius:6,color:"#0b5c63",weight:2,fillColor:"#ffc82c",fillOpacity:1}).on("click",()=>show(s)).addTo(layer);
+    map.fitBounds(stops.map(s=>[s[2],s[3]]),{padding:[20,20]});
+    $("status").textContent=`${stops.length} stops, updated ${d.updated}`;
+  }catch{ if(key===current) $("status").textContent="No data for this map yet. Run the “Update bus data” workflow on GitHub, then reload."; }
+}
+const label=s=>`${s[1]} (${s[0]})`;
+$("q").oninput=e=>{
+  const v=e.target.value.toLowerCase(), exact=stops.find(s=>label(s).toLowerCase()===v);
+  if(exact){map.setView([exact[2],exact[3]],18);show(exact);return;}
+  $("hits").replaceChildren(...(v.length<2?[]:stops.filter(s=>label(s).toLowerCase().includes(v)).slice(0,20).map(s=>new Option(label(s)))));
+};
+$("area").onchange=e=>location.hash=e.target.value;
+onhashchange=load; load();
+</script></body></html>
