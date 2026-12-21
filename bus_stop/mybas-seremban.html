@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAS.MY Seremban bus stops</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://zh9567.github.io/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling/dist/leaflet-gesture-handling.min.css">
+</head>
+<body>
+    <header>
+        <a href="https://zh9567.github.io/">
+            <img src="https://zh9567.github.io/zh9567mapping_logo.png" alt="Zh9567 Logo">
+            <h1>Zh9567 Mapping</h1>
+        </a>
+    </header>
+    <div class="content">
+        <h1>BAS.MY Seremban bus stops</h1>
+        <p>Stops from both BAS.MY Seremban data sets (A and B). Click a stop to see its routes.</p>
+        <p>&lt; <a href="./">back to main menu</a></p>
+    </div>
+    <p id="status" role="status" style="padding:0 20px"></p>
+    <div id="map" style="width: 100%; height: 600px; position: relative;"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-gesture-handling"></script>
+    <script src="stops.js"></script>
+    <script>showStops({'mybas-seremban-a': 'hotpink', 'mybas-seremban-b': 'deeppink'});</script>
+    <div class="content">Source: <a href="https://developer.data.gov.my/realtime-api/gtfs-static" target="_blank">GTFS Static - data.gov.my</a></div>
+    <footer>
+        visit us on:<br>
+        <a href="https://linktr.ee/Zh9567" target="_blank">Linktree</a>
+        <a href="https://www.facebook.com/Zh9567/" target="_blank">Facebook</a>
+        <a href="https://www.instagram.com/zh9567.maps/" target="_blank">Instagram</a>
+        <a href="https://www.youtube.com/@Zh9567maps" target="_blank">YouTube</a>
+        <a href="https://www.xiaohongshu.com/user/profile/63442dc8000000001802de78" target="_blank">XHS (小红书)</a>
+        <p>© Zh9567 Mapping 2025</p>
+    </footer>
+</body>
+</html>
