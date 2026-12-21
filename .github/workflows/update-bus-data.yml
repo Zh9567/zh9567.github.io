@@ -1,22 +1,25 @@
-name: Update bus stop data
+name: Update bus data
 on:
-  schedule:
-    - cron: "17 19 * * *"   # 03:17 Malaysia time
   workflow_dispatch:
+  schedule:
+    - cron: "0 19 * * *"   # 3 am Malaysia time
+  push:
+    paths: [bus_stop_v2/build.py, .github/workflows/update.yml]
 permissions:
   contents: write
 jobs:
-  update:
+  build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bus_stop_v2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python scripts/fetch_gtfs.py
-      - name: Commit changes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bus_stop/data
-          git diff --cached --quiet || (git commit -m "Update bus stop data" && git push)
+        with: { python-version: "3.12" }
+      - run: mkdir -p data && python build.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data
+          git diff --cached --quiet || (git commit -m "Update bus data" && git push)
