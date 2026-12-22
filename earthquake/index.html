@@ -128,6 +128,14 @@
         }).addTo(map);
         const markerLayer = L.layerGroup().addTo(map);
 
+        // Plugin bug fix: moving off a circle fires the map's "mouseout", which switched off dragging.
+        // Only react when the pointer actually enters or leaves the map.
+        const gestures = map.gestureHandling;
+        L.DomEvent.off(map, 'mouseover', gestures._handleMouseOver, gestures);
+        L.DomEvent.off(map, 'mouseout', gestures._handleMouseOut, gestures);
+        map.getContainer().addEventListener('mouseenter', () => gestures._handleMouseOver());
+        map.getContainer().addEventListener('mouseleave', () => gestures._handleMouseOut());
+
         const legend = L.control({ position: 'topright' });
         legend.onAdd = () => {
             const div = L.DomUtil.create('div', 'legend');
