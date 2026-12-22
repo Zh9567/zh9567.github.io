@@ -18,16 +18,20 @@ input{flex:1;max-width:280px;min-width:160px}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink)}
 .stop+.stop{border-top:1px solid #8886;margin-top:8px;padding-top:8px}
 .route{display:inline-block;background:var(--bus);color:#102a2e;font-weight:700;border-radius:3px;padding:0 6px;margin:3px 3px 0 0}
+#logo{height:34px}
+.rt{display:inline-block;margin-right:4px}.rt.long{display:block}
+button{font:inherit;padding:6px 10px;border:0;border-radius:4px;background:var(--bus);color:#102a2e;font-weight:700;cursor:pointer}
 </style></head><body>
-<header><h1>Bus stop viewer</h1>
+<header><img id="logo" src="https://zh9567.github.io/zh9567mapping_logo.png" alt="Zh9567 Mapping" onerror="this.remove()"><h1>Bus stop viewer</h1>
 <select id="area" aria-label="Choose a map"></select>
+<button id="loc" type="button">📍 My location</button>
 <input id="q" type="search" list="hits" placeholder="Search stop name or code" aria-label="Search stops">
 <datalist id="hits"></datalist></header>
 <div id="status" role="status"></div><div id="map"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const AREAS={"klang-valley":"Klang Valley",penang:"Penang",kangar:"Kangar","alor-setar":"Alor Setar","kota-bharu":"Kota Bharu","kuala-terengganu":"Kuala Terengganu",ipoh:"Ipoh",seremban:"Seremban",melaka:"Melaka",johor:"Johor Bahru",kuching:"Kuching"};
-const NEAR=25; // metres: stops this close share one popup
+const NEAR=15; // metres: stops this close share one popup
 const $=id=>document.getElementById(id);
 const map=L.map("map",{preferCanvas:true}).setView([4,102],6);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© OpenStreetMap contributors | Data: data.gov.my'}).addTo(map);
@@ -38,7 +42,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function show(s){
   const near=stops.filter(o=>map.distance([s[2],s[3]],[o[2],o[3]])<=NEAR);
   near.sort((a,b)=>(b===s)-(a===s));
-  const html=near.map(([code,name,,,routes])=>`<div class="stop"><b>${esc(name)}</b><br><small>${esc(code)}</small><br>${routes.map(([a,b])=>`<span class="route" title="${esc(b)}">${esc(a)}</span>`).join("")}</div>`).join("");
+  const html=near.map(([code,name,,,routes,desc])=>`<div class="stop"><b>${esc(name)}</b><br><small>${esc(code)}</small>${desc&&desc!==name?`<br>${esc(desc)}`:""}<div>${routes.map(([a,b])=>`<span class="${b&&b!==a?"rt long":"rt"}"><span class="route">${esc(a)}</span>${b&&b!==a?esc(b):""}</span>`).join("")}</div></div>`).join("");
   L.popup({maxHeight:260}).setLatLng([s[2],s[3]]).setContent(html).openOn(map);
 }
 async function load(){
@@ -64,5 +68,13 @@ $("q").oninput=e=>{
   $("hits").replaceChildren(...(v.length<2?[]:stops.filter(s=>label(s).toLowerCase().includes(v)).slice(0,20).map(s=>new Option(label(s)))));
 };
 $("area").onchange=e=>location.hash=e.target.value;
+let me;
+$("loc").onclick=()=>{$("status").textContent="Finding your location…";map.locate({setView:true,maxZoom:17});};
+map.on("locationfound",e=>{
+  me&&me.remove();
+  me=L.layerGroup([L.circle(e.latlng,{radius:e.accuracy,weight:1,color:"#2a7fff"}),L.circleMarker(e.latlng,{radius:7,color:"#fff",weight:2,fillColor:"#2a7fff",fillOpacity:1})]).addTo(map);
+  $("status").textContent=`Your location (accuracy about ${Math.round(e.accuracy)} m)`;
+});
+map.on("locationerror",()=>$("status").textContent="Couldn't get your location. Allow location access and try again.");
 onhashchange=load; load();
 </script></body></html>
