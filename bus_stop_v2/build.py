@@ -48,7 +48,7 @@ def read_feed(z, feed):
         except (KeyError, ValueError): continue
         if not (lat and lon): continue
         out.append([s.get("stop_code") or s["stop_id"], s.get("stop_name", ""),
-                    round(lat, 6), round(lon, 6), sorted(served[s["stop_id"]])])
+                    round(lat, 6), round(lon, 6), sorted(served[s["stop_id"]]), s.get("stop_desc", "")])
     return out
 
 ok = 0
