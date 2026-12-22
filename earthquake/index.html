@@ -4,30 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Earthquake Map</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="https://zh9567.github.io/styles.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling/dist/leaflet-gesture-handling.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
     <style>
-        #map {
-            height: 100vh; /* Fullscreen map */
-            margin: 0;
+        #quake-app { padding: 10px; background: white; color: #222; font-size: 14px; }
+        #controls { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; margin-bottom: 10px; }
+        #time-filter { flex: 1 1 280px; }
+        #range { position: relative; height: 32px; }
+        #range::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 4px; background: #ccc; border-radius: 2px; }
+        #range input { position: absolute; inset: 0; width: 100%; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+        #range input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 22px; height: 22px; border-radius: 50%; background: #b30000; border: 2px solid white; box-shadow: 0 0 3px #000; cursor: pointer; }
+        #range input::-moz-range-thumb { pointer-events: auto; width: 18px; height: 18px; border-radius: 50%; background: #b30000; border: 2px solid white; box-shadow: 0 0 3px #000; cursor: pointer; }
+        #range input:focus-visible::-webkit-slider-thumb { outline: 3px solid #06c; }
+        #range input:focus-visible::-moz-range-thumb { outline: 3px solid #06c; }
+        #controls button, #controls select { font: inherit; padding: 4px 8px; }
+        #status { margin: 0 0 8px; }
+        #layout { display: flex; flex-direction: column; gap: 10px; }
+        #map { height: 70vh; min-height: 360px; margin: 0; }
+        #list-panel { max-height: 50vh; overflow-y: auto; }
+        #list-panel h3 { margin-top: 0; }
+        #earthquake-list { list-style: none; padding: 0; margin: 0; }
+        #earthquake-list button { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid #ddd; padding: 8px 4px; cursor: pointer; }
+        #earthquake-list button:hover { background: #f2f2f2; }
+        @media (min-width: 900px) {
+            #layout { flex-direction: row; height: 75vh; min-height: 420px; }
+            #map { flex: 1; height: auto; }
+            #list-panel { width: 340px; max-height: none; }
         }
-        .legend {
-            background: white;
-            padding: 10px;
-            border-radius: 5px;
-            font-size: 14px;
-            line-height: 18px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-        }
-        .legend .color-box {
-            width: 12px;
-            height: 12px;
-            display: inline-block;
-            margin-right: 8px;
-            border-radius: 2px;
-        }
-      </style>
+        .legend { background: white; color: #222; padding: 10px; border-radius: 5px; line-height: 18px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+        .legend .color-box { width: 12px; height: 12px; display: inline-block; margin-right: 8px; border-radius: 50%; border: 1px solid #400; }
+    </style>
 </head>
 <body>
     <header>
@@ -39,157 +46,218 @@
     <div class="content">
         <h1>Earthquake Map</h1>
         <p>
-            This is a map of earthquakes within the past year. Click an icon on the map to view details.
+            This is a map of earthquakes from the past year by default. Tap All to include older ones. Click a circle on the map or an item in the list to view details.
         </p>
     </div>
-    <div id="recent-earthquakes" style="padding: 10px; background: white; border-top: 1px solid #ccc;">
-        <h3>Recent Earthquakes (time in UTC+8)</h3>
-        <ul id="earthquake-list" style="list-style: none; padding: 0; margin: 0; font-size: 14px;"></ul>
+    <div id="quake-app">
+        <div id="controls">
+            <div id="time-filter">
+                <div>Dates: <strong id="range-label">-</strong></div>
+                <div id="range">
+                    <input type="range" id="from" min="0" step="1" aria-label="Start date">
+                    <input type="range" id="to" min="0" step="1" aria-label="End date">
+                </div>
+                <button type="button" data-days="7">7 days</button>
+                <button type="button" data-days="30">30 days</button>
+                <button type="button" data-days="year">1 year</button>
+                <button type="button" data-days="all">All</button>
+            </div>
+            <label>Minimum magnitude
+                <select id="min-mag">
+                    <option value="0">All</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option><option value="7">7+</option>
+                </select>
+            </label>
+            <label>Distance from Malaysia
+                <select id="max-dist">
+                    <option value="">Any</option><option value="500">Within 500 km</option><option value="1000">Within 1,000 km</option><option value="2000">Within 2,000 km</option>
+                </select>
+            </label>
+        </div>
+        <p id="status" role="status">Loading earthquake data…</p>
+        <div id="layout">
+            <div id="map"></div>
+            <div id="list-panel">
+                <h3>Earthquakes shown (time in UTC+8)</h3>
+                <ul id="earthquake-list"></ul>
+            </div>
+        </div>
     </div>
-    <div id="map"></div>
 
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-    <script src="https://unpkg.com/leaflet-gesture-handling"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
     <script>
         const apiUrl = 'https://api.data.gov.my/weather/warning/earthquake';
+        const DAY = 86400000;
+        const OFFSET = 8 * 3600000; // Malaysia is UTC+8
 
-        // Function to determine marker color based on earthquake age
-        function getColorByTime(datetime) {
-            const eventDate = new Date(datetime);
-            const currentDate = new Date();
-            const diffInMonths = (currentDate.getFullYear() - eventDate.getFullYear()) * 12 
-                                + currentDate.getMonth() - eventDate.getMonth();
-            const diffInTime = currentDate - eventDate; // Difference in milliseconds
-            const diffInDays = diffInTime / (1000 * 60 * 60 * 24); // Convert to days
+        // Midnight (Malaysia time) today, and the same date one year ago
+        const today = Math.floor((Date.now() + OFFSET) / DAY) * DAY - OFFSET;
+        const yearAgo = new Date(today + OFFSET);
+        yearAgo.setUTCFullYear(yearAgo.getUTCFullYear() - 1);
+        const oneYearStart = yearAgo.getTime() - OFFSET;
+        let start = oneYearStart; // moves back to the oldest record once data loads
+        let totalDays = Math.round((today - start) / DAY);
 
-            if (diffInDays < 30) {
-                return 'red'; // Less than 1 month ago
-            } else if (diffInMonths < 6) {
-                return 'orange'; // 1-6 months ago
-            } else if (diffInMonths < 12) {
-                return 'yellow'; // 6-12 months ago
-            } else {
-                return 'green'; // Over a year ago
-            }
+        const fromInput = document.getElementById('from');
+        const toInput = document.getElementById('to');
+        const minMag = document.getElementById('min-mag');
+        const maxDist = document.getElementById('max-dist');
+        const list = document.getElementById('earthquake-list');
+        const statusText = document.getElementById('status');
+
+        fromInput.max = toInput.max = totalDays;
+        fromInput.value = 0;
+        toInput.value = totalDays;
+
+        const dateFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short', year: 'numeric' });
+        const timeFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
+
+        const escapeHtml = value => String(value ?? '-').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        const ageColors = [
+            { days: 30, color: '#a50000', label: 'Less than 30 days ago' },
+            { days: 182, color: '#f4512c', label: '30 days to 6 months ago' },
+            { days: 365, color: '#ffb9a3', label: '6 months to 1 year ago' },
+            { days: Infinity, color: '#999999', label: 'Over 1 year ago' }
+        ];
+        const getColorByTime = time => ageColors.find(a => (Date.now() - time) / DAY < a.days).color;
+
+        const map = L.map('map', { gestureHandling: true, worldCopyJump: true, preferCanvas: true }).setView([4.12, 109.46], 5);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+        const markerLayer = L.layerGroup().addTo(map);
+
+        const legend = L.control({ position: 'topright' });
+        legend.onAdd = () => {
+            const div = L.DomUtil.create('div', 'legend');
+            div.innerHTML = ageColors.map(a => `<div><span class="color-box" style="background:${a.color}"></span>${a.label}</div>`).join('');
+            return div;
+        };
+        legend.addTo(map);
+
+        let quakes = [];
+        let loaded = false;
+
+        function prepare(event) {
+            const time = Date.parse(event.localdatetime + '+08:00');
+            const magnitude = Number(event.magdefault);
+            // Show Pacific and American events east of Asia
+            const lon = event.lon < -70 ? event.lon + 360 : event.lon;
+            const distance = parseFloat(String(event.n_distancemas).replace(/,/g, ''));
+
+            const marker = L.circleMarker([event.lat, lon], {
+                radius: Math.max(3, (magnitude - 2.5) * 3),
+                color: '#400',
+                weight: 1,
+                fillColor: getColorByTime(time),
+                fillOpacity: 0.75
+            }).bindPopup(`
+                <strong>${escapeHtml(event.location_original)}</strong><br>
+                <b>Time (UTC+8):</b> ${timeFormat.format(time)}<br>
+                <b>Distance from other locations:</b> ${escapeHtml(event.n_distancerest)}<br>
+                <b>Distance from Malaysia:</b> ${escapeHtml(event.n_distancemas)}<br>
+                <b>Magnitude:</b> ${magnitude} ${escapeHtml(event.magtypedefault)}<br>
+                <b>Depth:</b> ${escapeHtml(event.depth)} km
+            `);
+
+            return { ...event, time, magnitude, distance, marker };
         }
 
-        // Fetch earthquake data
-        fetch(apiUrl)
-            .then(response => response.json())
-            .then(data => {
-                console.log('API Response:', data);
+        function update() {
+            const from = Number(fromInput.value);
+            const to = Number(toInput.value);
+            const begin = start + from * DAY;
+            const end = start + (to + 1) * DAY; // include the whole end day
+            document.getElementById('range-label').textContent =
+                `${dateFormat.format(begin)} to ${dateFormat.format(start + to * DAY)}`;
+            if (!loaded) return;
 
-                // Initialize the map
-                const map = L.map('map', { 
-                    gestureHandling: true, 
-                    worldCopyJump: true,  // Enables wrapping of the map
-                    continuousWorld: false // Prevents rendering issues at 180° longitude
-                }).setView([4.12, 109.46], 5);
+            const shown = quakes.filter(q =>
+                q.time >= begin && q.time < end &&
+                q.magnitude >= Number(minMag.value) &&
+                (!maxDist.value || q.distance <= Number(maxDist.value)));
 
-                // Add OpenStreetMap tiles
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    attribution: '© OpenStreetMap contributors'
-                }).addTo(map);
+            markerLayer.clearLayers();
+            list.innerHTML = '';
+            shown.forEach(q => q.marker.addTo(markerLayer)); // oldest first, so newest is on top
 
-                // Plot each earthquake as a circle marker
-                data.forEach(event => {
-                    const { 
-                        localdatetime, 
-                        location_original, 
-                        n_distancemas,
-                        n_distancerest,
-                        magdefault: magnitude, 
-                        magtypedefault,
-                        depth, 
-                        lat, 
-                        lon 
-                    } = event;
-
-                    const markerColor = getColorByTime(localdatetime);
-
-                    // Add a circle marker
-                    L.circleMarker([lat, lon], {
-                        radius: magnitude, // Scale marker by magnitude
-                        color: markerColor,
-                        fillColor: markerColor,
-                        fillOpacity: 0.5
-                    })
-                        .addTo(map)
-                        .bindPopup(`
-                            <strong>${location_original}</strong><br>
-                            <b>Time (UTC+8):</b> ${localdatetime}<br>
-                            <b>Distance from other locations:</b> ${n_distancerest}<br>
-                            <b>Distance from Malaysia:</b> ${n_distancemas}<br>
-                            <b>Magnitude:</b> ${magnitude} ${magtypedefault}<br>
-                            <b>Depth:</b> ${depth} km
-                        `);
+            // The list is capped so long date ranges stay responsive
+            shown.slice(-200).reverse().forEach(q => {
+                const item = document.createElement('li');
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.innerHTML = `
+                    <strong>${escapeHtml(q.location_original)}</strong><br>
+                    Magnitude ${q.magnitude} ${escapeHtml(q.magtypedefault)} | Depth ${escapeHtml(q.depth)} km<br>
+                    ${timeFormat.format(q.time)}`;
+                button.addEventListener('click', () => {
+                    document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    map.setView(q.marker.getLatLng(), Math.max(map.getZoom(), 6), { animate: false });
+                    q.marker.openPopup();
                 });
-                // Add a legend to the map
-                const legend = L.control({ position: 'topright' });
+                item.appendChild(button);
+                list.appendChild(item);
+            });
 
-                legend.onAdd = function () {
-                    const div = L.DomUtil.create('div', 'legend');
-                    div.innerHTML = `
-                        <div><span class="color-box" style="background: red;"></span>Less than 1 month ago</div>
-                        <div><span class="color-box" style="background: orange;"></span>1-6 months ago</div>
-                        <div><span class="color-box" style="background: yellow;"></span>6-12 months ago</div>
-                        <div><span class="color-box" style="background: green;"></span>Over a year ago</div>
-                    `;
-                    return div;
-                };
+            statusText.textContent = shown.length
+                ? `Showing ${shown.length} earthquake${shown.length === 1 ? '' : 's'}.` +
+                    (shown.length > 200 ? ' The list has the newest 200.' : '')
+                : 'No earthquakes match. Try a wider date range or change the filters.';
+        }
 
-                legend.addTo(map);
+        // Moving one handle past the other pushes it along
+        fromInput.addEventListener('input', () => {
+            if (Number(fromInput.value) > Number(toInput.value)) toInput.value = fromInput.value;
+            update();
+        });
+        toInput.addEventListener('input', () => {
+            if (Number(toInput.value) < Number(fromInput.value)) fromInput.value = toInput.value;
+            update();
+        });
+        minMag.addEventListener('change', update);
+        maxDist.addEventListener('change', update);
+        document.querySelectorAll('[data-days]').forEach(button => button.addEventListener('click', () => {
+            toInput.value = totalDays;
+            const days = button.dataset.days;
+            fromInput.value = days === 'all' ? 0
+                : days === 'year' ? Math.round((oneYearStart - start) / DAY)
+                : totalDays - Number(days) + 1;
+            update();
+        }));
+        update();
+
+        fetch(apiUrl)
+            .then(response => {
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return response.json();
+            })
+            .then(data => {
+                quakes = data
+                    .filter(e => e.visible !== false && Number.isFinite(e.lat) && Number.isFinite(e.lon))
+                    .map(prepare)
+                    .filter(q => Number.isFinite(q.time))
+                    .sort((a, b) => a.time - b.time);
+
+                // Stretch the slider back to the oldest record, keeping the selected dates
+                const oldest = quakes.length ? Math.floor((quakes[0].time + OFFSET) / DAY) * DAY - OFFSET : start;
+                const extraDays = Math.max(0, Math.round((start - oldest) / DAY));
+                const from = Number(fromInput.value) + extraDays;
+                const to = Number(toInput.value) + extraDays;
+                start -= extraDays * DAY;
+                totalDays += extraDays;
+                fromInput.max = toInput.max = totalDays;
+                toInput.value = to;
+                fromInput.value = from;
+                loaded = true;
+                update();
             })
             .catch(error => {
                 console.error('Error fetching earthquake data:', error);
-                alert('Error fetching earthquake data.');
+                statusText.textContent = 'Could not load earthquake data. Please reload the page to try again.';
             });
     </script>
-    
-    <script>
-        function renderRecentEarthquakes(data) {
-            // Filter for earthquakes less than or equal to 30 days ago
-            const recentEarthquakes = data.filter(event => {
-                const eventDate = new Date(event.localdatetime);
-                const currentDate = new Date();
-                const diffInTime = currentDate - eventDate; // Difference in milliseconds
-                const diffInDays = diffInTime / (1000 * 60 * 60 * 24); // Convert to days
-                return diffInDays <= 30; // 30 days or less
-            });
 
-            // Sort by date in descending order (most recent first)
-            recentEarthquakes.sort((a, b) => new Date(b.localdatetime) - new Date(a.localdatetime));
-
-            const earthquakeList = document.getElementById('earthquake-list');
-            earthquakeList.innerHTML = ''; // Clear previous content
-
-            if (recentEarthquakes.length === 0) {
-                earthquakeList.innerHTML = '<li>No recent earthquakes in the last 30 days.</li>';
-            } else {
-                recentEarthquakes.forEach(event => {
-                    const { localdatetime, location_original, magdefault: magnitude, magtypedefault, depth, lat, lon } = event;
-                    const listItem = document.createElement('li');
-                    listItem.style.marginBottom = '8px';
-                    listItem.innerHTML = `
-                        <strong>${location_original}</strong><br>
-                        Magnitude: ${magnitude} ${magtypedefault} | Depth: ${depth} km | Time: ${localdatetime} | Coordinates: ${lat}, ${lon}
-                    `;
-                    earthquakeList.appendChild(listItem);
-                });
-            }
-        }
-
-        // Fetch earthquake data and render recent earthquakes
-        fetch(apiUrl)
-            .then(response => response.json())
-            .then(data => {
-                renderRecentEarthquakes(data); // Call function to render the list
-            })
-            .catch(error => {
-                console.error('Error fetching earthquake data:', error);
-                document.getElementById('earthquake-list').innerHTML = '<li>Error loading data.</li>';
-            });
-    </script>
     <div class="content">Source: <a href="https://developer.data.gov.my/realtime-api/weather" target="_blank">Weather API - data.gov.my</a></div>
     <footer>
         visit us on:<br>
@@ -198,7 +266,7 @@
         <a href="https://www.instagram.com/zh9567.maps/" target="_blank">Instagram</a>
         <a href="https://www.youtube.com/@Zh9567maps" target="_blank">YouTube</a>
         <a href="https://www.xiaohongshu.com/user/profile/63442dc8000000001802de78" target="_blank">XHS (小红书)</a>
-        <p>© Zh9567 Mapping 2025</p>
+        <p>© Zh9567 Mapping 2026</p>
     </footer>
 </body>
 </html>
