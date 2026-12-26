@@ -77,7 +77,8 @@ function draw(fit){
   if(route){
     const d=route.dirs[$("dir").value];
     line(d,route.color||"#0b5c63",5,.9); d.stops.forEach(dot);
-    const dur=d.mins==null?"not available":d.mins<60?`${d.mins} min`:`${Math.floor(d.mins/60)} h ${d.mins%60} min`;
+    const hm=m=>m<60?`${m} min`:`${Math.floor(m/60)} h ${m%60} min`;
+    const dur=d.mins==null?"not available":d.range&&d.range[0]!==d.range[1]?`${hm(d.range[0])} to ${hm(d.range[1])}`:hm(d.mins);
     $("facts").innerHTML=`Length: <b>${d.approx?"at least ":""}${d.km} km</b><br>Scheduled travel time: <b>${dur}</b>`;
     $("note").textContent=d.approx?"Dashed line: the data does not show the road path, so the real route is longer.":"";
     $("times").innerHTML=d.table.map(t=>`<h4>${esc(t.days)}</h4>`+
