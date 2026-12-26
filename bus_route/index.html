@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malaysia bus route viewer</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#102a2e;--bar:#0b5c63;--bus:#ffc82c}
+@media(prefers-color-scheme:dark){:root{--bg:#10242a;--ink:#e8f1f0}}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;font:15px Overpass,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:var(--bar);color:#fff;border-bottom:5px solid var(--bus)}
+h1{font-size:1.15rem;margin:0 auto 0 0}
+select,input{font:inherit;padding:6px 8px;border:0;border-radius:4px;background:var(--bg);color:var(--ink)}
+input{flex:1;max-width:280px;min-width:160px}
+#status{padding:4px 12px;font-size:.85rem}
+#map{flex:1}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink)}
+.stop+.stop{border-top:1px solid #8886;margin-top:8px;padding-top:8px}
+.route{display:inline-block;background:var(--bus);color:#102a2e;font-weight:700;border-radius:3px;padding:0 6px;margin:3px 3px 0 0}
+#logo{height:34px}
+.rt{display:inline-block;margin-right:4px}.rt.long{display:block}
+button{font:inherit;padding:6px 10px;border:0;border-radius:4px;background:var(--bus);color:#102a2e;font-weight:700;cursor:pointer}
+main{flex:1;display:flex;min-height:0}
+aside{width:300px;overflow:auto;padding:0 10px 10px;box-sizing:border-box}
+aside input[type=search],aside select{width:100%;max-width:none;box-sizing:border-box;border:1px solid #8888;margin:4px 0;flex:none}
+aside label{display:inline-block;margin:4px 10px 4px 0}
+.item{display:block;width:100%;text-align:left;background:none;color:inherit;font-weight:400;border-bottom:1px solid #8884;border-radius:0;padding:7px 2px}
+ol{padding-left:2.2em;margin:6px 0}ol .item{border:0;padding:4px 0}
+.popup-route{padding:0;background:none;color:inherit;font-weight:400;text-align:left}
+@media(max-width:640px){main{flex-direction:column}#map{flex:none;height:55%}aside{width:100%;flex:1}}
+summary{cursor:pointer;font-weight:700;margin:8px 0}
+.times span{display:inline-block;min-width:3.4em;margin:2px 4px 2px 0}
+</style></head><body>
+<header><img id="logo" src="https://zh9567.github.io/zh9567mapping_logo.png" alt="Zh9567 Mapping" onerror="this.remove()"><h1>Bus route viewer</h1>
+<select id="area" aria-label="Choose a map"></select>
+<button id="loc" type="button">📍 My location</button></header>
+<div id="status" role="status"></div>
+<main><div id="map"></div><aside>
+<div id="browse"><input id="q" type="search" placeholder="Search route number or name" aria-label="Search routes">
+<label><input id="allLines" type="checkbox" checked> All route lines</label><label><input id="allStops" type="checkbox"> All stops</label>
+<div id="list"></div></div>
+<div id="detail" hidden><p><button id="back" type="button">All routes</button></p><h2 id="title"></h2>
+<select id="dir" aria-label="Direction"></select><p id="facts"></p><small id="note"></small><details id="tt"><summary>Timetable</summary><div id="times"></div></details><h3>Stops</h3><ol id="seq"></ol></div>
+</aside></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const AREAS={"klang-valley":"Klang Valley",penang:"Penang",kangar:"Kangar","alor-setar":"Alor Setar","kota-bharu":"Kota Bharu","kuala-terengganu":"Kuala Terengganu",ipoh:"Ipoh",seremban:"Seremban",melaka:"Melaka",johor:"Johor Bahru",kuching:"Kuching"};
+const NEAR=15; // metres: stops this close share one popup
+const $=id=>document.getElementById(id);
+const map=L.map("map",{preferCanvas:true}).setView([4,102],6);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© OpenStreetMap contributors | Data: data.gov.my'}).addTo(map);
+const layer=L.layerGroup().addTo(map);
+let stops=[],routes=[],served=[],route,current;
+for(const [k,n] of Object.entries(AREAS)) $("area").add(new Option(n,k));
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const chip=r=>`<span class="route">${esc(r.label)}</span> ${r.long&&r.long!==r.label?esc(r.long):""}`;
+const pos=i=>[stops[i][2],stops[i][3]];
+const pathOf=d=>d.line.length?d.line:d.stops.map(pos);
+const go=id=>location.hash=current+(id?"/"+encodeURIComponent(id):"");
+function show(i){
+  const at=pos(i);
+  const near=stops.map((_,j)=>j).filter(j=>map.distance(at,pos(j))<=NEAR).sort((a,b)=>(b===i)-(a===i));
+  const box=document.createElement("div");
+  box.innerHTML=near.map(j=>{const [code,name,,,desc]=stops[j];
+    return `<div class="stop"><b>${esc(name)}</b><br><small>${esc(code)}</small>${desc&&desc!==name?`<br>${esc(desc)}`:""}<div>${[...served[j]].map(n=>`<button class="popup-route" data-n="${n}">${chip(routes[n])}</button>`).join("<br>")}</div></div>`;}).join("");
+  box.onclick=e=>{const b=e.target.closest("[data-n]");if(b){map.closePopup();go(routes[b.dataset.n].id);}};
+  L.popup({maxHeight:260}).setLatLng(at).setContent(box).openOn(map);
+}
+const dot=i=>L.circleMarker(pos(i),{radius:5,color:"#0b5c63",weight:2,fillColor:"#ffc82c",fillOpacity:1}).on("click",()=>show(i)).addTo(layer);
+function line(d,color,weight,opacity){
+  return L.polyline(pathOf(d),{color,weight,opacity,dashArray:d.approx?"6 8":null}).addTo(layer);
+}
+function draw(fit){
+  layer.clearLayers(); map.closePopup();
+  $("browse").hidden=!!route; $("detail").hidden=!route;
+  if(route){
+    const d=route.dirs[$("dir").value];
+    line(d,route.color||"#0b5c63",5,.9); d.stops.forEach(dot);
+    const dur=d.mins==null?"not available":d.mins<60?`${d.mins} min`:`${Math.floor(d.mins/60)} h ${d.mins%60} min`;
+    $("facts").innerHTML=`Length: <b>${d.approx?"at least ":""}${d.km} km</b><br>Scheduled travel time: <b>${dur}</b>`;
+    $("note").textContent=d.approx?"Dashed line: the data does not show the road path, so the real route is longer.":"";
+    $("times").innerHTML=d.table.map(t=>`<h4>${esc(t.days)}</h4>`+
+      t.every.map(([a,b,m])=>`<div>${a} to ${b}, every ${m} min</div>`).join("")+
+      (t.times.length?`<p class="times">${t.times.map(x=>`<span>${x}</span>`).join(" ")}</p>`:"")).join("")||"No times in the data.";
+    $("seq").replaceChildren(...d.stops.map((i,n)=>{
+      const li=document.createElement("li"),b=document.createElement("button");
+      b.className="item"; b.type="button"; b.textContent=stops[i][1]+(d.at[n]==null?"":` (+${d.at[n]} min)`);
+      b.onclick=()=>{map.setView(pos(i),17);show(i);};
+      li.append(b); return li;}));
+    if(fit) map.fitBounds(pathOf(d),{padding:[20,20]});
+  }else{
+    if($("allLines").checked) for(const r of routes) for(const d of r.dirs)
+      line(d,r.color||"#0b5c63",2,.55).bindTooltip(esc(r.label),{sticky:true}).on("click",()=>go(r.id));
+    if($("allStops").checked) stops.forEach((_,i)=>dot(i));
+    if(fit&&stops.length) map.fitBounds(stops.map((_,i)=>pos(i)),{padding:[20,20]});
+  }
+}
+function list(){
+  const v=$("q").value.toLowerCase();
+  $("list").replaceChildren(...routes.filter(r=>`${r.label} ${r.long}`.toLowerCase().includes(v)).map(r=>{
+    const b=document.createElement("button"); b.className="item"; b.type="button"; b.innerHTML=chip(r); b.onclick=()=>go(r.id); return b;}));
+}
+function pick(id){
+  route=routes.find(r=>r.id===id);
+  if(route){
+    $("title").innerHTML=chip(route);
+    $("dir").replaceChildren(...route.dirs.map((d,n)=>new Option(`${d.name} (${d.stops.length} stops)`,n)));
+  }
+  draw(true);
+}
+async function load(){
+  const [a,...rest]=location.hash.slice(1).split("/"), key=AREAS[a]?a:"klang-valley", id=decodeURIComponent(rest.join("/"));
+  if(key===current&&routes.length) return pick(id);
+  current=key; $("area").value=key; $("q").value="";
+  stops=[]; routes=[]; served=[]; route=null; list(); draw();
+  $("status").textContent="Loading routes…";
+  try{
+    const r=await fetch(`data/${key}.json`,{cache:"no-cache"});
+    if(!r.ok) throw 0;
+    const d=await r.json();
+    if(key!==current) return;
+    ({stops,routes}=d);
+    served=stops.map(()=>new Set());
+    routes.forEach((r,n)=>r.dirs.forEach(x=>x.stops.forEach(i=>served[i].add(n))));
+    $("status").textContent=`${routes.length} routes, ${stops.length} stops, updated ${d.updated}`;
+    list(); pick(id);
+  }catch{ if(key===current) $("status").textContent="No data for this map yet. Run the “Update bus route data” workflow on GitHub, then reload."; }
+}
+$("q").oninput=list;
+$("dir").onchange=()=>draw(true);
+$("back").onclick=()=>go();
+$("allLines").onchange=$("allStops").onchange=()=>draw();
+$("area").onchange=e=>location.hash=e.target.value;
+let me;
+$("loc").onclick=()=>{$("status").textContent="Finding your location…";map.locate({setView:true,maxZoom:17});};
+map.on("locationfound",e=>{
+  me&&me.remove();
+  me=L.layerGroup([L.circle(e.latlng,{radius:e.accuracy,weight:1,color:"#2a7fff"}),L.circleMarker(e.latlng,{radius:7,color:"#fff",weight:2,fillColor:"#2a7fff",fillOpacity:1})]).addTo(map);
+  $("status").textContent=`Your location (accuracy about ${Math.round(e.accuracy)} m)`;
+});
+map.on("locationerror",()=>$("status").textContent="Couldn't get your location. Allow location access and try again.");
+onhashchange=load; load();
+</script></body></html>
