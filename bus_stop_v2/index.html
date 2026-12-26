@@ -42,7 +42,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function show(s){
   const near=stops.filter(o=>map.distance([s[2],s[3]],[o[2],o[3]])<=NEAR);
   near.sort((a,b)=>(b===s)-(a===s));
-  const html=near.map(([code,name,,,routes,desc])=>`<div class="stop"><b>${esc(name)}</b><br><small>${esc(code)}</small>${desc&&desc!==name?`<br>${esc(desc)}`:""}<div>${routes.map(([a,b])=>`<span class="${b&&b!==a?"rt long":"rt"}"><span class="route">${esc(a)}</span>${b&&b!==a?esc(b):""}</span>`).join("")}</div></div>`).join("");
+  const html=near.map(([code,name,,,routes,desc])=>`<div class="stop"><b>${esc(name)}</b><br><small>${esc(code)}</small>${desc&&desc!==name?`<br>${esc(desc)}`:""}<div>${routes.map(([a,b])=>`<span class="${b&&b!==a?"rt long":"rt"}"><span class="route">${esc(a)}</span>${b&&b!==a?esc(b):""}</span>`).join("")||"<small>No route listed</small>"}</div></div>`).join("");
   L.popup({maxHeight:260}).setLatLng([s[2],s[3]]).setContent(html).openOn(map);
 }
 async function load(){
@@ -56,7 +56,7 @@ async function load(){
     const d=await r.json();
     if(key!==current) return;
     stops=d.stops;
-    for(const s of stops) L.circleMarker([s[2],s[3]],{radius:6,color:"#0b5c63",weight:2,fillColor:"#ffc82c",fillOpacity:1}).on("click",()=>show(s)).addTo(layer);
+    for(const s of stops) L.circleMarker([s[2],s[3]],{radius:6,color:"#0b5c63",weight:2,fillColor:s[4].length?"#ffc82c":"#bbb",fillOpacity:1}).on("click",()=>show(s)).addTo(layer);
     map.fitBounds(stops.map(s=>[s[2],s[3]]),{padding:[20,20]});
     $("status").textContent=`${stops.length} stops, updated ${d.updated}`;
   }catch{ if(key===current) $("status").textContent="No data for this map yet. Run the “Update bus data” workflow on GitHub, then reload."; }
