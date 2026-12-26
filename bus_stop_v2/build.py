@@ -41,14 +41,14 @@ def read_feed(z, feed):
     for s in rows(z, "stop_times.txt"):
         route = routes.get(trips.get(s["trip_id"]))
         if route: served.setdefault(s["stop_id"], set()).add(route)
+    if not served: raise ValueError("feed has no trips; keeping previous data")
     out = []
     for s in rows(z, "stops.txt"):
-        if s["stop_id"] not in served: continue      # hide stops with no routes
         try: lat, lon = float(s["stop_lat"]), float(s["stop_lon"])
         except (KeyError, ValueError): continue
         if not (lat and lon): continue
         out.append([s.get("stop_code") or s["stop_id"], s.get("stop_name", ""),
-                    round(lat, 6), round(lon, 6), sorted(served[s["stop_id"]]), s.get("stop_desc", "")])
+                    round(lat, 6), round(lon, 6), sorted(served.get(s["stop_id"], [])), s.get("stop_desc", "")])
     return out
 
 ok = 0
@@ -58,7 +58,7 @@ for key, feeds in MAPS.items():
         for feed in feeds:
             stops += read_feed(fetch(feed), feed)
             time.sleep(10)                           # respect the API rate limit
-        if not stops: raise ValueError("no served stops")
+        if not stops: raise ValueError("no stops")
         with open(f"data/{key}.json", "w", encoding="utf-8") as f:
             json.dump({"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "stops": stops},
                       f, ensure_ascii=False, separators=(",", ":"))
