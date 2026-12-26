@@ -1,0 +1,25 @@
+name: Update bus route data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 20 * * *"   # 4 am Malaysia time
+  push:
+    paths: [bus_route/build.py, bus_route/changes.py, "bus_route/shapes/**", .github/workflows/update-routes.yml]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bus_route
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: mkdir -p data && python build.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data
+          git diff --cached --quiet || (git commit -m "Update bus route data" && git pull --rebase && git push)
