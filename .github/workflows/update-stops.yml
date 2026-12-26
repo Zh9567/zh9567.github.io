@@ -1,10 +1,10 @@
-name: Update bus data
+name: Update bus stop data
 on:
   workflow_dispatch:
   schedule:
     - cron: "0 19 * * *"   # 3 am Malaysia time
   push:
-    paths: [bus_stop_v2/build.py, .github/workflows/update.yml]
+    paths: [bus_stop_v2/build.py, .github/workflows/update-stops.yml]
 permissions:
   contents: write
 jobs:
