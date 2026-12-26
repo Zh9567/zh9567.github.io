@@ -146,6 +146,7 @@ def read_feed(z, feed, stops, routes, own):
     if "calendar.txt" in z.namelist():
         calendar = {r["service_id"]: day_label(r) for r in rows(z, "calendar.txt")}
 
+    before = len(routes)
     patterns = {}   # route -> (direction, headsign) -> Counter of (shape, stop ids)
     for tid, seq in times.items():
         t = trips.get(tid)
@@ -188,21 +189,29 @@ def read_feed(z, feed, stops, routes, own):
             for t in same:
                 a, b = times[t][0][3], times[t][-1][2]
                 if a is not None and b is not None and b > a: runs.append((b - a, t))
-            mins, offsets = None, []
+            mins, span, offsets = None, None, []
             if runs:
                 dur, t = sorted(runs)[len(runs)//2]              # median trip
                 mins = round(dur / 60)
+                span = [round(min(runs)[0] / 60), round(max(runs)[0] / 60)]
                 start = times[t][0][3]
                 offsets = [None if times[t][n][2] is None else round((times[t][n][2]-start)/60) for n, _ in keep]
             dirs.append({"name": "To " + (headsign or stops[order[-1]][1]), "stops": order, "line": line,
                          "approx": approx, "km": round(metres(line or [stops[i][2:4] for i in order]) / 1000, 1),
-                         "mins": mins, "at": offsets, "table": timetable(every, trips, times, freq, calendar)})
+                         "mins": mins, "range": span, "at": offsets, "table": timetable(every, trips, times, freq, calendar)})
         if not dirs: continue
         color = r.get("route_color", "").lstrip("#")
         routes.append({"id": name + ":" + r["route_id"], "label": label,
                        "long": r.get("route_long_name", ""),
                        "color": "#" + color if len(color) == 6 and color.upper() != "FFFFFF" else "",
                        "dirs": dirs})
+
+    if len(routes) == before:       # say where the files stop matching each other
+        ids = [r["route_id"] for r in rows(z, "routes.txt")]
+        used = [t["route_id"] for t in trips.values()]
+        print(f"::warning::{name}: routes={len(ids)} trips={len(trips)} trips-with-stop-times={len(trips.keys() & times.keys())} "
+              f"stops={len(info)} | routes.txt {ids[:3]} | trips.txt route_id {used[:3]} trip_id {list(trips)[:3]} "
+              f"| stop_times.txt trip_id {list(times)[:3]}")
 
 ok = 0
 for key, feeds in MAPS.items():
