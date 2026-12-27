@@ -122,7 +122,7 @@
         ];
         const getColorByTime = time => ageColors.find(a => (Date.now() - time) / DAY < a.days).color;
 
-        const map = L.map('map', { gestureHandling: true, worldCopyJump: true, preferCanvas: true }).setView([4.12, 109.46], 5);
+        const map = L.map('map', { gestureHandling: true, worldCopyJump: true, preferCanvas: true, minZoom: 1 }).setView([4.12, 109.46], 5);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '© OpenStreetMap contributors'
         }).addTo(map);
@@ -150,26 +150,27 @@
         function prepare(event) {
             const time = Date.parse(event.localdatetime + '+08:00');
             const magnitude = Number(event.magdefault);
-            // Show Pacific and American events east of Asia
-            const lon = event.lon < -70 ? event.lon + 360 : event.lon;
             const distance = parseFloat(String(event.n_distancemas).replace(/,/g, ''));
 
-            const marker = L.circleMarker([event.lat, lon], {
-                radius: Math.max(3, (magnitude - 2.5) * 3),
-                color: '#400',
-                weight: 1,
-                fillColor: getColorByTime(time),
-                fillOpacity: 0.75
-            }).bindPopup(`
+            const popup = `
                 <strong>${escapeHtml(event.location_original)}</strong><br>
                 <b>Time (UTC+8):</b> ${timeFormat.format(time)}<br>
                 <b>Distance from other locations:</b> ${escapeHtml(event.n_distancerest)}<br>
                 <b>Distance from Malaysia:</b> ${escapeHtml(event.n_distancemas)}<br>
                 <b>Magnitude:</b> ${magnitude} ${escapeHtml(event.magtypedefault)}<br>
                 <b>Depth:</b> ${escapeHtml(event.depth)} km
-            `);
+            `;
 
-            return { ...event, time, magnitude, distance, marker };
+            // Draw a copy on each repeat of the world map, so no region is cut in two
+            const markers = [-360, 0, 360].map(shift => L.circleMarker([event.lat, event.lon + shift], {
+                radius: Math.max(3, (magnitude - 2.5) * 3),
+                color: '#400',
+                weight: 1,
+                fillColor: getColorByTime(time),
+                fillOpacity: 0.75
+            }).bindPopup(popup));
+
+            return { ...event, time, magnitude, distance, markers };
         }
 
         function update() {
@@ -188,7 +189,7 @@
 
             markerLayer.clearLayers();
             list.innerHTML = '';
-            shown.forEach(q => q.marker.addTo(markerLayer)); // oldest first, so newest is on top
+            shown.forEach(q => q.markers.forEach(marker => marker.addTo(markerLayer))); // oldest first, so newest is on top
 
             // The list is capped so long date ranges stay responsive
             shown.slice(-200).reverse().forEach(q => {
@@ -201,8 +202,12 @@
                     ${timeFormat.format(q.time)}`;
                 button.addEventListener('click', () => {
                     document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    map.setView(q.marker.getLatLng(), Math.max(map.getZoom(), 6), { animate: false });
-                    q.marker.openPopup();
+                    // Use the copy closest to what is on screen
+                    const centre = map.getCenter().lng;
+                    const distanceTo = m => Math.abs(m.getLatLng().lng - centre);
+                    const marker = q.markers.reduce((a, b) => distanceTo(b) < distanceTo(a) ? b : a);
+                    map.setView(marker.getLatLng(), Math.max(map.getZoom(), 6), { animate: false });
+                    marker.openPopup();
                 });
                 item.appendChild(button);
                 list.appendChild(item);
