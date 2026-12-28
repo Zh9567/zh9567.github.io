@@ -41,7 +41,7 @@ summary{cursor:pointer;font-weight:700;margin:8px 0}
 <label><input id="allLines" type="checkbox" checked> All route lines</label><label><input id="allStops" type="checkbox"> All stops</label>
 <div id="list"></div></div>
 <div id="detail" hidden><p><button id="back" type="button">All routes</button></p><h2 id="title"></h2>
-<select id="dir" aria-label="Direction"></select><p id="facts"></p><small id="note"></small><details id="tt"><summary>Timetable</summary><div id="times"></div></details><h3>Stops</h3><ol id="seq"></ol></div>
+<select id="dir" aria-label="Direction"></select><p id="facts"></p><p><a id="wiki" target="_blank" rel="noopener">Read about this route on Malaysian Public Transport Wiki</a></p><small id="note"></small><details id="tt"><summary>Timetable</summary><div id="times"></div></details><h3>Stops</h3><ol id="seq"></ol></div>
 </aside></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -62,12 +62,12 @@ function show(i){
   const at=pos(i);
   const near=stops.map((_,j)=>j).filter(j=>map.distance(at,pos(j))<=NEAR).sort((a,b)=>(b===i)-(a===i));
   const box=document.createElement("div");
-  box.innerHTML=near.map(j=>{const [code,name,,,desc]=stops[j];
-    return `<div class="stop"><b>${esc(name)}</b><br><small>${esc(code)}</small>${desc&&desc!==name?`<br>${esc(desc)}`:""}<div>${[...served[j]].map(n=>`<button class="popup-route" data-n="${n}">${chip(routes[n])}</button>`).join("<br>")}</div></div>`;}).join("");
+  box.innerHTML=near.map(j=>{const [code,name,,,desc]=stops[j], none=served[j].size?"":"<small>No route listed</small>";
+    return `<div class="stop"><b>${esc(name)}</b><br><small>${esc(code)}</small>${desc&&desc!==name?`<br>${esc(desc)}`:""}<div>${[...served[j]].map(n=>`<button class="popup-route" data-n="${n}">${chip(routes[n])}</button>`).join("<br>")}${none}</div></div>`;}).join("");
   box.onclick=e=>{const b=e.target.closest("[data-n]");if(b){map.closePopup();go(routes[b.dataset.n].id);}};
   L.popup({maxHeight:260}).setLatLng(at).setContent(box).openOn(map);
 }
-const dot=i=>L.circleMarker(pos(i),{radius:5,color:"#0b5c63",weight:2,fillColor:"#ffc82c",fillOpacity:1}).on("click",()=>show(i)).addTo(layer);
+const dot=i=>L.circleMarker(pos(i),{radius:5,color:"#0b5c63",weight:2,fillColor:served[i].size?"#ffc82c":"#bbb",fillOpacity:1}).on("click",()=>show(i)).addTo(layer);
 function line(d,color,weight,opacity){
   return L.polyline(pathOf(d),{color,weight,opacity,dashArray:d.approx?"6 8":null}).addTo(layer);
 }
@@ -106,6 +106,9 @@ function pick(id){
   route=routes.find(r=>r.id===id);
   if(route){
     $("title").innerHTML=chip(route);
+    const feed=route.id.split(":")[0];
+    const kind={"rapid-bus-kl":"Rapid_KL_bus_route","rapid-bus-mrtfeeder":"MRT_Feeder_Bus_route","rapid-bus-penang":"Rapid_Penang_bus_route"}[feed]||"BAS.MY_route";
+    $("wiki").href=`https://mypt.miraheze.org/wiki/${encodeURIComponent(route.label.trim().replace(/\s+/g,"_"))}_(${kind})`;
     $("dir").replaceChildren(...route.dirs.map((d,n)=>new Option(`${d.name} (${d.stops.length} stops)`,n)));
   }
   draw(true);
@@ -125,6 +128,7 @@ async function load(){
     served=stops.map(()=>new Set());
     routes.forEach((r,n)=>r.dirs.forEach(x=>x.stops.forEach(i=>served[i].add(n))));
     $("status").textContent=`${routes.length} routes, ${stops.length} stops, updated ${d.updated}`;
+    $("allStops").checked=!routes.length;
     list(); pick(id);
   }catch{ if(key===current) $("status").textContent="No data for this map yet. Run the “Update bus route data” workflow on GitHub, then reload."; }
 }
