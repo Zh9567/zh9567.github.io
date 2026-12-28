@@ -4,13 +4,11 @@ import json, math, os
 LOG, TITLE = "data/changes.md", "# Bus data changes\n\n"
 
 def index(data):
-    stops, routes, used = data["stops"], {}, {}
+    stops, routes = data["stops"], {}
+    used = {(s[5], s[0]): s for s in stops}
     for r in data["routes"]:
-        feed = r["id"].split(":")[0]
         ways = {}
         for d in r["dirs"]:
-            for i in d["stops"]:
-                used[(feed, stops[i][0])] = stops[i]
             ways.setdefault(d["name"], []).append(d)
         routes[r["id"]] = (r, ways)
     return used, routes
@@ -56,6 +54,7 @@ def record(key, new):
     with open(path, encoding="utf-8") as f:
         old = json.load(f)
     if any("table" not in d for r in old["routes"] for d in r["dirs"]): return
+    if any(len(s) < 6 for s in old["stops"]): return
     lines = compare(old, new)
     if not lines: return
     past = ""
