@@ -162,7 +162,7 @@ def read_feed(z, feed, stops, routes, own):
             p = s and point(s, "stop_lat", "stop_lon")
             if p:
                 index[sid] = len(stops)
-                stops.append([s.get("stop_code") or sid, s.get("stop_name", ""), *p, s.get("stop_desc", "")])
+                stops.append([s.get("stop_code") or sid, s.get("stop_name", ""), *p, s.get("stop_desc", ""), name])
             else: index[sid] = None
         return index[sid]
 
@@ -206,6 +206,8 @@ def read_feed(z, feed, stops, routes, own):
                        "color": "#" + color if len(color) == 6 and color.upper() != "FFFFFF" else "",
                        "dirs": dirs})
 
+    for sid in info: stop_index(sid)          # also keep stops with no routes
+
     if len(routes) == before:       # say where the files stop matching each other
         ids = [r["route_id"] for r in rows(z, "routes.txt")]
         used = [t["route_id"] for t in trips.values()]
@@ -221,7 +223,10 @@ for key, feeds in MAPS.items():
         for feed in feeds:
             read_feed(fetch(feed), feed, stops, routes, own)
             time.sleep(10)                           # respect the API rate limit
-        if not routes: raise ValueError("no routes with trips")
+        if not stops: raise ValueError("no stops")
+        if not routes and os.path.exists(f"data/{key}.json"):
+            with open(f"data/{key}.json", encoding="utf-8") as f:
+                if json.load(f)["routes"]: raise ValueError("no trips; keeping previous data")
         routes.sort(key=lambda r: re.sub(r"\d+", lambda m: m[0].zfill(6), r["label"].lower()))
         data = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "stops": stops, "routes": routes}
         try: changes.record(key, data)
