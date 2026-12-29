@@ -60,7 +60,7 @@ const pathOf=d=>d.line.length?d.line:d.stops.map(pos);
 const go=id=>location.hash=current+(id?"/"+encodeURIComponent(id):"");
 function show(i){
   const at=pos(i);
-  const near=stops.map((_,j)=>j).filter(j=>map.distance(at,pos(j))<=NEAR).sort((a,b)=>(b===i)-(a===i));
+  const near=stops.map((_,j)=>j).filter(j=>map.distance(at,pos(j))<=NEAR).sort((a,b)=>(served[b].size>0)-(served[a].size>0)||(b===i)-(a===i));   // unserved stops last
   const box=document.createElement("div");
   box.innerHTML=near.map(j=>{const [code,name,,,desc]=stops[j], none=served[j].size?"":"<small>No route listed</small>";
     return `<div class="stop"><b>${esc(name)}</b><br><small>${esc(code)}</small>${desc&&desc!==name?`<br>${esc(desc)}`:""}<div>${[...served[j]].map(n=>`<button class="popup-route" data-n="${n}">${chip(routes[n])}</button>`).join("<br>")}${none}</div></div>`;}).join("");
@@ -93,7 +93,7 @@ function draw(fit){
   }else{
     if($("allLines").checked) for(const r of routes) for(const d of r.dirs)
       line(d,r.color||"#0b5c63",2,.55).bindTooltip(esc(r.label),{sticky:true}).on("click",()=>go(r.id));
-    if($("allStops").checked) stops.forEach((_,i)=>dot(i));
+    if($("allStops").checked) stops.map((_,i)=>i).sort((a,b)=>(served[a].size>0)-(served[b].size>0)).forEach(dot);   // grey drawn first, underneath
     if(fit&&stops.length) map.fitBounds(stops.map((_,i)=>pos(i)),{padding:[20,20]});
   }
 }
