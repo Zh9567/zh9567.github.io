@@ -1,5 +1,276 @@
 # Bus data changes
 
+## 2026-12-29: seremban
+
+- Renamed stop 52 (mybas-seremban-a): NILAI SENTRAL → ERA BARU
+- Moved stop: ERA BARU (52, mybas-seremban-a) by 16907 m
+- Renamed stop F508 (mybas-seremban-a): TERMINAL ONE → KM PLAZA
+- Moved stop: KM PLAZA (F508, mybas-seremban-a) by 155 m
+- Renamed stop KGBR (mybas-seremban-a): KAMPUNG BARU RASAH → KAMPUNG BATU  LONGGOK  KG  BATU
+- Moved stop: KAMPUNG BATU  LONGGOK  KG  BATU (KGBR, mybas-seremban-a) by 23291 m
+- Renamed stop KK (mybas-seremban-a): KOMPLEKS KERAJAAN REMBAU → KAMPUNG KENDONG
+- Moved stop: KAMPUNG KENDONG (KK, mybas-seremban-a) by 12803 m
+- Renamed stop KL (mybas-seremban-a): KOLEJ LEGENDA → KAMPUNG LAMBAR
+- Moved stop: KAMPUNG LAMBAR (KL, mybas-seremban-a) by 8762 m
+- Renamed stop KR (mybas-seremban-a): KTM → KTM SUNGAI GADUT
+- Moved stop: KTM SUNGAI GADUT (KR, mybas-seremban-a) by 8844 m
+- Renamed stop KTM (mybas-seremban-a): KTM BATANG BENAR → KTM SG GADUT1
+- Moved stop: KTM SG GADUT1 (KTM, mybas-seremban-a) by 26514 m
+- Renamed stop NS2 (mybas-seremban-a): NILAI SENTRAL 2 → NILAI SENTRAL
+- Renamed stop TBR (mybas-seremban-a): PERHENTIAN BAS REMBAU → TMN BUNGA RAYA
+- Moved stop: TMN BUNGA RAYA (TBR, mybas-seremban-a) by 33272 m
+- Renamed stop TBRR (mybas-seremban-a): PERHENTIAN BAS REMBAU → TMN BUNGA RAYA
+- Moved stop: TMN BUNGA RAYA (TBRR, mybas-seremban-a) by 33307 m
+- Renamed stop TS (mybas-seremban-a): TMN SEMARAK → TESCO SEREMBAN JAYA
+- Moved stop: TESCO SEREMBAN JAYA (TS, mybas-seremban-a) by 22905 m
+- Renamed stop 506 (mybas-seremban-b): KOMPLEKS BELIA DAN SUKAN NEGERI SEMBILAN → PUSAT DAKWAH ISLAM
+- Moved stop: PUSAT DAKWAH ISLAM (506, mybas-seremban-b) by 311 m
+- Renamed stop 506R (mybas-seremban-b): KOMPLEKS BELIA DAN SUKAN NEGERI SEMBILAN → PUSAT DAKWAH ISLAM
+- Moved stop: PUSAT DAKWAH ISLAM (506R, mybas-seremban-b) by 311 m
+- Renamed stop 53 (mybas-seremban-b): TERMINAL ONE → PEKAN RANTAU
+- Moved stop: PEKAN RANTAU (53, mybas-seremban-b) by 15315 m
+- Renamed stop 56 (mybas-seremban-b): BALAI POLIS MAMBAU → NILAI SENTRAL
+- Moved stop: NILAI SENTRAL (56, mybas-seremban-b) by 19886 m
+- Renamed stop KBC (mybas-seremban-b): KG BARU BLOCK C1 → KG BARU CINA
+- Moved stop: KG BARU CINA (KBC, mybas-seremban-b) by 11426 m
+- Renamed stop KBCR (mybas-seremban-b): KG BARU BLOCK C1 → KG BARU CINA
+- Moved stop: KG BARU CINA (KBCR, mybas-seremban-b) by 11426 m
+- Renamed stop KI (mybas-seremban-b): KUIL INDIA KAMPUNG BARU CINA → KG ISMAIL
+- Moved stop: KG ISMAIL (KI, mybas-seremban-b) by 19198 m
+- Renamed stop KP (mybas-seremban-b): KAMPUNG PANCHOR → TMN KEPAYANG
+- Moved stop: TMN KEPAYANG (KP, mybas-seremban-b) by 41171 m
+- Renamed stop KPR (mybas-seremban-b): KAMPUNG PANCHOR → TMN KEPAYANG
+- Moved stop: TMN KEPAYANG (KPR, mybas-seremban-b) by 41171 m
+- Renamed stop KS (mybas-seremban-b): KAMPUNG SUNGAI SENDAYAN 2 → KAMPUNG SENTOSA
+- Moved stop: KAMPUNG SENTOSA (KS, mybas-seremban-b) by 17343 m
+- Renamed stop KTR (mybas-seremban-b): KAMPUNG TERUSAN → KG TAKAU RANTAU
+- Moved stop: KG TAKAU RANTAU (KTR, mybas-seremban-b) by 44627 m
+- Renamed stop N11 (mybas-seremban-b): KG GENTAM → KOLEJ SRI PILAH 2
+- Moved stop: KOLEJ SRI PILAH 2 (N11, mybas-seremban-b) by 5678 m
+- Renamed stop N11R (mybas-seremban-b): KG GENTAM → PASARAYA BESAR GIANT MELANG
+- Moved stop: PASARAYA BESAR GIANT MELANG (N11R, mybas-seremban-b) by 3707 m
+- Renamed stop SK (mybas-seremban-b): SK AMPANGAN → SK TUNKU MUDA SERTING
+- Moved stop: SK TUNKU MUDA SERTING (SK, mybas-seremban-b) by 45611 m
+- Renamed stop T31 (mybas-seremban-b): SK PERMATANG PASIR → HUB PENGKALAN KEMPAS
+- Moved stop: HUB PENGKALAN KEMPAS (T31, mybas-seremban-b) by 1767 m
+- Renamed stop T31R (mybas-seremban-b): SK PERMATANG PASIR → MASJID KAMPUNG PERMATANG
+- Moved stop: MASJID KAMPUNG PERMATANG (T31R, mybas-seremban-b) by 939 m
+- Renamed stop T34 (mybas-seremban-b): BALAI RAYA KG BUKIT TEMBOK → KOLEJ UNITI TANJUNG AGAS
+- Moved stop: KOLEJ UNITI TANJUNG AGAS (T34, mybas-seremban-b) by 3828 m
+- Renamed stop T34R (mybas-seremban-b): BALAI RAYA KG BUKIT TEMBOK → POLYMALL
+- Moved stop: POLYMALL (T34R, mybas-seremban-b) by 9404 m
+- Renamed stop T70R (mybas-seremban-b): RUMAH RAKYAT TITI → TAMAN BUKIT KEMPAS
+- Moved stop: TAMAN BUKIT KEMPAS (T70R, mybas-seremban-b) by 3052 m
+- Renamed stop T71 (mybas-seremban-b): KAMPUNG BARU PETALING → PEKAN TITI
+- Moved stop: PEKAN TITI (T71, mybas-seremban-b) by 5577 m
+- Renamed stop T71R (mybas-seremban-b): KAMPUNG BARU PETALING → PEKAN TITI
+- Moved stop: PEKAN TITI (T71R, mybas-seremban-b) by 5577 m
+- Renamed stop TBR (mybas-seremban-b): TAMAN BIDARA → TAMAN BUNGA RAYA
+- Moved stop: TAMAN BUNGA RAYA (TBR, mybas-seremban-b) by 66362 m
+- Renamed stop TTJ (mybas-seremban-b): TAMAN TUNKU JAAFAR → TAMAN THIVY JAYA 1
+- Moved stop: TAMAN THIVY JAYA 1 (TTJ, mybas-seremban-b) by 5907 m
+- Renamed stop TTJR (mybas-seremban-b): TAMAN TUNKU JAAFAR → TAMAN THIVY JAYA 1
+- Moved stop: TAMAN THIVY JAYA 1 (TTJR, mybas-seremban-b) by 5907 m
+- New route: N50 (mybas-seremban-a:N50)
+- New route: N505 (mybas-seremban-a:N505)
+- New route: N508 (mybas-seremban-a:N508)
+- New route: N51 (mybas-seremban-a:N51)
+- New route: N513 (mybas-seremban-a:N513)
+- New route: N52 (mybas-seremban-a:N52)
+- New route: N54 (mybas-seremban-a:N54)
+- New route: N56 (mybas-seremban-a:N56)
+- New route: N57 (mybas-seremban-a:N57)
+- New route: N60A (mybas-seremban-a:N60A)
+- New route: N60B (mybas-seremban-a:N60B)
+- New route: N10A (mybas-seremban-b:N10A)
+- New route: N10B (mybas-seremban-b:N10B)
+- New route: N11 (mybas-seremban-b:N11)
+- New route: N30A (mybas-seremban-b:N30A)
+- New route: N30B (mybas-seremban-b:N30B)
+- New route: N31 (mybas-seremban-b:N31)
+- New route: N32 (mybas-seremban-b:N32)
+- New route: N34 (mybas-seremban-b:N34)
+- New route: N53 (mybas-seremban-b:N53)
+- New route: N70 (mybas-seremban-b:N70)
+- New route: N71 (mybas-seremban-b:N71)
+
+## 2026-12-29: ipoh
+
+- Renamed stop A30B (mybas-ipoh): KANTHAN BARU → KANTHAN 3
+- Moved stop: KANTHAN 3 (A30B, mybas-ipoh) by 1665 m
+- Renamed stop A30BR (mybas-ipoh): KANTHAN BARU → BATU 10
+- Moved stop: BATU 10 (A30BR, mybas-ipoh) by 1186 m
+- Renamed stop A33A (mybas-ipoh): TOKONG SIAM → KANTHAN 3
+- Moved stop: KANTHAN 3 (A33A, mybas-ipoh) by 16666 m
+- Renamed stop A33AR (mybas-ipoh): TOKONG SIAM → SEKOLAH RAJA PEREMPUAN TA AYAH
+- Moved stop: SEKOLAH RAJA PEREMPUAN TA AYAH (A33AR, mybas-ipoh) by 1433 m
+- Renamed stop F100 (mybas-ipoh): UTC IPOH PERAK → HOSPITAL RAJA PERMAISURI BAINUN 2
+- Moved stop: HOSPITAL RAJA PERMAISURI BAINUN 2 (F100, mybas-ipoh) by 1253 m
+- Renamed stop F101A (mybas-ipoh): WALLCOURT → THE STORE
+- Moved stop: THE STORE (F101A, mybas-ipoh) by 1922 m
+- Renamed stop F101B (mybas-ipoh): WALLCOURT → THE STORE
+- Moved stop: THE STORE (F101B, mybas-ipoh) by 1922 m
+- Renamed stop F102 (mybas-ipoh): TMN WANG → STESEN BAS MEDAN KIDD 2
+- Moved stop: STESEN BAS MEDAN KIDD 2 (F102, mybas-ipoh) by 2831 m
+- Renamed stop F103 (mybas-ipoh): WISMA PERKESO 2 → UTC IPOH PERAK
+- Moved stop: UTC IPOH PERAK (F103, mybas-ipoh) by 1891 m
+- Renamed stop T30 (mybas-ipoh): UNIT SELENGGARAAN TNB SILIBIN → GAYATHIRI SILIBIN
+- Moved stop: GAYATHIRI SILIBIN (T30, mybas-ipoh) by 93 m
+- Renamed stop T30A (mybas-ipoh): KILANG YEOS → TOKONG KUDA
+- Moved stop: TOKONG KUDA (T30A, mybas-ipoh) by 630 m
+- Renamed stop T30AR (mybas-ipoh): KILANG YEOS → PETRONAS JELAPANG
+- Moved stop: PETRONAS JELAPANG (T30AR, mybas-ipoh) by 686 m
+- Renamed stop T30B (mybas-ipoh): KILANG YEOS → TOKONG KUDA
+- Moved stop: TOKONG KUDA (T30B, mybas-ipoh) by 630 m
+- Renamed stop T30BR (mybas-ipoh): KILANG YEOS → PETRONAS JELAPANG
+- Moved stop: PETRONAS JELAPANG (T30BR, mybas-ipoh) by 686 m
+- Renamed stop T30R (mybas-ipoh): UNIT SELENGGARAAN TNB SILIBIN → SJKT PERAK SANGEETHA
+- Moved stop: SJKT PERAK SANGEETHA (T30R, mybas-ipoh) by 1915 m
+- Renamed stop T31A (mybas-ipoh): SMJKC YUK CHOI → PEKAN SUNGAI SIPUT 2
+- Moved stop: PEKAN SUNGAI SIPUT 2 (T31A, mybas-ipoh) by 23047 m
+- Renamed stop T31AR (mybas-ipoh): SMJKC YUK CHOI → PEKAN SUNGAI SIPUT 1
+- Moved stop: PEKAN SUNGAI SIPUT 1 (T31AR, mybas-ipoh) by 22825 m
+- Renamed stop T31B (mybas-ipoh): SMJKC YUK CHOI → PEKAN SUNGAI SIPUT 2
+- Moved stop: PEKAN SUNGAI SIPUT 2 (T31B, mybas-ipoh) by 23047 m
+- Renamed stop T31BR (mybas-ipoh): SMJKC YUK CHOI → PEKAN SUNGAI SIPUT 2
+- Moved stop: PEKAN SUNGAI SIPUT 2 (T31BR, mybas-ipoh) by 23047 m
+- Renamed stop T31X (mybas-ipoh): SMJKC YUK CHOI → TOKONG CINA
+- Moved stop: TOKONG CINA (T31X, mybas-ipoh) by 1287 m
+- Renamed stop T31XR (mybas-ipoh): SMJKC YUK CHOI → TOKONG CINA
+- Moved stop: TOKONG CINA (T31XR, mybas-ipoh) by 1287 m
+- Renamed stop T32 (mybas-ipoh): TESCO EXTRA IPOH → STESEN KTM IPOH JALAN SULTAN ISKANDAR
+- Moved stop: STESEN KTM IPOH JALAN SULTAN ISKANDAR (T32, mybas-ipoh) by 5982 m
+- Renamed stop T32R (mybas-ipoh): TESCO EXTRA IPOH → SM ST MICHAEL
+- Moved stop: SM ST MICHAEL (T32R, mybas-ipoh) by 5530 m
+- Renamed stop T33A (mybas-ipoh): TMN TANJONG PERDANA → STAR
+- Moved stop: STAR (T33A, mybas-ipoh) by 8041 m
+- Renamed stop T33B (mybas-ipoh): TMN TANJONG PERDANA → STESEN KTM IPOH JALAN SULTAN ISKANDAR
+- Moved stop: STESEN KTM IPOH JALAN SULTAN ISKANDAR (T33B, mybas-ipoh) by 11683 m
+- Renamed stop T34 (mybas-ipoh): TMN SOON CHOON → TERMINAL 1 KAMPAR
+- Moved stop: TERMINAL 1 KAMPAR (T34, mybas-ipoh) by 26915 m
+- Renamed stop T34R (mybas-ipoh): TMN SOON CHOON → TERMINAL 1 KAMPAR
+- Moved stop: TERMINAL 1 KAMPAR (T34R, mybas-ipoh) by 26915 m
+- Renamed stop T35 (mybas-ipoh): TESCO STATION 18 2 → SM ST MICHAEL
+- Moved stop: SM ST MICHAEL (T35, mybas-ipoh) by 6227 m
+- Renamed stop T35R (mybas-ipoh): TESCO STATION 18 2 → SM ST MICHAEL
+- Moved stop: SM ST MICHAEL (T35R, mybas-ipoh) by 6227 m
+- Renamed stop T36 (mybas-ipoh): VETERINAR → HENTIAN UITM
+- Moved stop: HENTIAN UITM (T36, mybas-ipoh) by 26317 m
+- Renamed stop T36R (mybas-ipoh): VETERINAR → STESEN BAS MEDAN KIDD
+- Moved stop: STESEN BAS MEDAN KIDD (T36R, mybas-ipoh) by 2885 m
+- Renamed stop T37 (mybas-ipoh): WIRA JAYA BARAT 4 → STESEN KTM IPOH JALAN SULTAN ISKANDAR
+- Moved stop: STESEN KTM IPOH JALAN SULTAN ISKANDAR (T37, mybas-ipoh) by 6656 m
+- Renamed stop T37R (mybas-ipoh): WIRA JAYA BARAT 4 → SM ST MICHAEL
+- Moved stop: SM ST MICHAEL (T37R, mybas-ipoh) by 6578 m
+- New route: A100 (mybas-ipoh:A100)
+- New route: A101A (mybas-ipoh:A101A)
+- New route: A101B (mybas-ipoh:A101B)
+- New route: A102 (mybas-ipoh:A102)
+- New route: A103 (mybas-ipoh:A103)
+- New route: A30A (mybas-ipoh:A30A)
+- New route: A30B (mybas-ipoh:A30B)
+- New route: A31A (mybas-ipoh:A31A)
+- New route: A31B (mybas-ipoh:A31B)
+- New route: A31X (mybas-ipoh:A31X)
+- New route: A32 (mybas-ipoh:A32)
+- New route: A33A (mybas-ipoh:A33A)
+- New route: A33B (mybas-ipoh:A33B)
+- New route: A34 (mybas-ipoh:A34)
+- New route: A35 (mybas-ipoh:A35)
+- New route: A36 (mybas-ipoh:A36)
+- New route: A37 (mybas-ipoh:A37)
+
+## 2026-12-29: penang
+
+- Route 101 (rapid-bus-penang:30000001), To JETI - TELUK BAHANG: timetable changed
+- Route 101 (rapid-bus-penang:30000001), To TELUK BAHANG - JETI: timetable changed
+- Route 102 (rapid-bus-penang:30000002), To AIRPORT-TELUK BAHANG: timetable changed
+- Route 102 (rapid-bus-penang:30000002), To TELUK BAHANG- AIRPORT: timetable changed
+- Route 104 (rapid-bus-penang:30000004), To KOMTAR-TANJUNG BUNGAH: timetable changed
+- Route 104 (rapid-bus-penang:30000004), To TG.BUNGAH-KOMTAR: timetable changed
+- Route 201 (rapid-bus-penang:30000005), To JETI - PAYA TERUBONG: timetable changed
+- Route 201 (rapid-bus-penang:30000005), To JETI - PAYA TERUBONG - JETI: timetable changed
+- Route 201 (rapid-bus-penang:30000005), To PAYA TERUBONG - JETI: timetable changed
+- Route 202 (rapid-bus-penang:30000006), To JETI - PAYA TERUBONG: timetable changed
+- Route 202 (rapid-bus-penang:30000006), To PAYA TERUBONG - JETI: timetable changed
+- Route 203 (rapid-bus-penang:30000007), To AIR ITAM - JETI: timetable changed
+- Route 203 (rapid-bus-penang:30000007), To JETI - AIR ITAM: timetable changed
+- Route 204 (rapid-bus-penang:30000008), To BUKIT BENDERA -JETI: timetable changed
+- Route 204 (rapid-bus-penang:30000008), To JETI- BKT.BENDERA: timetable changed
+- Route 206 (rapid-bus-penang:30000009), To JETI - TESCO: timetable changed
+- Route 206 (rapid-bus-penang:30000009), To LOTUS - JETI: timetable changed
+- Route 301 (rapid-bus-penang:30000010), To JETI - RELAU: timetable changed
+- Route 301 (rapid-bus-penang:30000010), To RELAU - JETI: timetable changed
+- Route 302 (rapid-bus-penang:30000012), To BATU MAUNG - JETI: timetable changed
+- Route 302 (rapid-bus-penang:30000012), To JETI - BATU MAUNG: timetable changed
+- Route 303 (rapid-bus-penang:30000013), To BUKIT GEDUNG - JETI: timetable changed
+- Route 303 (rapid-bus-penang:30000013), To JETI - BUKIT GEDUNG: timetable changed
+- Route 304 (rapid-bus-penang:30000014), To BKT.GEDUNG - GURNEY: timetable changed
+- Route 304 (rapid-bus-penang:30000014), To GURNEY- BKT.GEDUNG: timetable changed
+- Route 306 (rapid-bus-penang:30000016), To AIRPORT- HOSPITAL: timetable changed
+- Route 306 (rapid-bus-penang:30000016), To HOSPITAL- AIRPORT: timetable changed
+- Route 308 (rapid-bus-penang:30000018), To GERTAK SANGGUL - SG.NIBONG: timetable changed
+- Route 308 (rapid-bus-penang:30000018), To SG.NIBONG - GERTAK SANGGUL: timetable changed
+- Route 401 (rapid-bus-penang:30000019), To JETI - TELUK KUMBAR: timetable changed
+- Route 401 (rapid-bus-penang:30000019), To TELUK KUMBAR - JETI: timetable changed
+- Route 401E (rapid-bus-penang:30000020), To BLK.PULAU - JETI (EKS): timetable changed
+- Route 401E (rapid-bus-penang:30000020), To JETI - BLK.PULAU (EKS): timetable changed
+- Route 403 (rapid-bus-penang:30000021), To BLK.PULAU - P.BETONG: timetable changed
+- Route 404 (rapid-bus-penang:30000022), To BLK.PULAU - P.ACHEH: timetable changed
+- Route 502 (rapid-bus-penang:30000024), To BALIK PULAU - JETI: timetable changed
+- Route 502 (rapid-bus-penang:30000024), To JETI - BALIK PULAU: timetable changed
+- Route 601 (rapid-bus-penang:30000026), To KEPALA BATAS - P.SENTRAL: timetable changed
+- Route 601 (rapid-bus-penang:30000026), To P.SENTRAL - KEPALA BATAS: timetable changed
+- Route 603 (rapid-bus-penang:30000027), To KUALA MUDA - PENANG SENTRAL: timetable changed
+- Route 603 (rapid-bus-penang:30000027), To PENANG SENTRAL - KUALA MUDA: timetable changed
+- Route 604 (rapid-bus-penang:30000028), To DESA MURNI - P.SENTRAL: timetable changed
+- Route 604 (rapid-bus-penang:30000028), To P.SENTRAL - DESA MURNI: timetable changed
+- Route 605 (rapid-bus-penang:30000031), To PEKAN DARAT - PENANG SENTRAL: timetable changed
+- Route 605 (rapid-bus-penang:30000031), To PENANG SENTRAL - PEKAN DARAT: timetable changed
+- Route 606 (rapid-bus-penang:30000032), To BM - KEPALA BATAS: timetable changed
+- Route 606 (rapid-bus-penang:30000032), To KEPALA BATAS - BM: timetable changed
+- Route 701 (rapid-bus-penang:30000036), To BM - P.SENTRAL: timetable changed
+- Route 701 (rapid-bus-penang:30000036), To PENANG SENTRAL - BM: timetable changed
+- Route 702 (rapid-bus-penang:30000037), To BM - P.SENTRAL: timetable changed
+- Route 702 (rapid-bus-penang:30000037), To P.SENTRAL - BM: timetable changed
+- Route 703 (rapid-bus-penang:30000038), To PG SENTRAL - SEBERANG JAYA: timetable changed
+- Route 703 (rapid-bus-penang:30000038), To SEBERANG JAYA - PENANG SENTRAL: timetable changed
+- Route 708 (rapid-bus-penang:30000040), To BM - JUNJUNG: timetable changed
+- Route 708 (rapid-bus-penang:30000040), To JUNJUNG - BM: timetable changed
+- Route 709 (rapid-bus-penang:30000041), To MACHANG BUBOK - PENANG SENTRAL: timetable changed
+- Route 709 (rapid-bus-penang:30000041), To PG SENTRAL - MACANG BUBUK: timetable changed
+- Route 801 (rapid-bus-penang:30000042), To NIBONG TEBAL - P.SENTRAL: timetable changed
+- Route 801 (rapid-bus-penang:30000042), To P.SENTRAL - NIBONG TEBAL: timetable changed
+- Route 802 (rapid-bus-penang:30000043), To BM - NIBONG TEBAL: timetable changed
+- Route 802 (rapid-bus-penang:30000043), To NIBONG TEBAL - BM: timetable changed
+- Route EB80 (rapid-bus-penang:30000045), To B'WORTH-PARIT BUNTAR: timetable changed
+- Route EB80 (rapid-bus-penang:30000045), To PARIT BUNTAR-B'WORTH: timetable changed
+- Route EB60 (rapid-bus-penang:30000046), To B'WORTH - SG.PETANI: timetable changed
+- Route EB60 (rapid-bus-penang:30000046), To SG.PETANI - B'WORTH: timetable changed
+- Route 11 (rapid-bus-penang:30000048), To BATU LANCHANG - JETI: timetable changed
+- Route 11 (rapid-bus-penang:30000048), To JETI - BATU LANCHANG: timetable changed
+- Route 12 (rapid-bus-penang:30000049), To JETI - BANDAR SRI PINANG: timetable changed
+- Route 13 (rapid-bus-penang:30000050), To LOTUS - PAYA TERUBONG: timetable changed
+- Route 13 (rapid-bus-penang:30000050), To PAYA TERUBONG - LOTUS: timetable changed
+- Route CAT (rapid-bus-penang:30000051), To PENANG FREE CAT BUS: timetable changed
+- Route 613 (rapid-bus-penang:30000089), To PADANG SERAI - PENANG SENTRAL: timetable changed
+- Route 613 (rapid-bus-penang:30000089), To PENANG SENTRAL - PADANG SERAI: timetable changed
+- Route CT13 (rapid-bus-penang:30000100), To CAT BRIDGE - FIZ 1.2  & 3: timetable changed
+- Route CT13 (rapid-bus-penang:30000100), To CAT BRIDGE - FIZ 1.2.3: timetable changed
+- Route CT13 (rapid-bus-penang:30000100), To CAT BRIDGE - FIZ 4 & BLIP: timetable changed
+- Route CT13 (rapid-bus-penang:30000100), To CAT BRIDGE : BAYAN BARU - SUNWAY S.JAYA: timetable changed
+- Route CT13 (rapid-bus-penang:30000100), To CAT BRIDGE : SUNWAY S.JAYA - BAYAN BARU: timetable changed
+- Route C13A (rapid-bus-penang:30000103), To FIZ 1. 2 & 3 - SUNWAY: timetable changed
+- Route C13A (rapid-bus-penang:30000103), To SUNWAY S.JAYA - FIZ 1. 2 & 3: timetable changed
+- Route C13C (rapid-bus-penang:30000104), To FIZ 4 & BLIP - SUNWAY: timetable changed
+- Route C13C (rapid-bus-penang:30000104), To SUNWAY - FIZ 4 & BLIP: timetable changed
+- Route CT14 (rapid-bus-penang:30000117), To BUKIT MERTAJAM - KOMTAR: timetable changed
+- Route CT14 (rapid-bus-penang:30000117), To KOMTAR - BUKIT MERTAJAM: timetable changed
+- Route T310 (rapid-bus-penang:30000119), To BUKIT JAMBUL - QUEENSBAY MALL: timetable changed
+- Route CT15 (rapid-bus-penang:30000139), To CAT HOSPITAL: timetable changed
+- Route T713 (rapid-bus-penang:30000140), To BM - MEGAMALL PINANG: timetable changed
+- Route T713 (rapid-bus-penang:30000140), To MEGAMALL PINANG - BM: timetable changed
+
 ## 2026-12-27: kuching
 
 - Route Q01 (mybas-kuching:30395), To Q01: timetable, route path changed
