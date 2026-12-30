@@ -1,5 +1,191 @@
 # Bus data changes
 
+## 2026-12-30: penang
+
+- Route 101 (rapid-bus-penang:30000001), To JETI - TELUK BAHANG: timetable changed
+- Route 101 (rapid-bus-penang:30000001), To TELUK BAHANG - JETI: timetable changed
+- Route 102 (rapid-bus-penang:30000002), To AIRPORT-TELUK BAHANG: timetable changed
+- Route 102 (rapid-bus-penang:30000002), To TELUK BAHANG- AIRPORT: timetable changed
+- Route 104 (rapid-bus-penang:30000004), To KOMTAR-TANJUNG BUNGAH: timetable changed
+- Route 104 (rapid-bus-penang:30000004), To TG.BUNGAH-KOMTAR: timetable changed
+- Route 201 (rapid-bus-penang:30000005), To JETI - PAYA TERUBONG: timetable changed
+- Route 201 (rapid-bus-penang:30000005), To JETI - PAYA TERUBONG - JETI: timetable changed
+- Route 201 (rapid-bus-penang:30000005), To PAYA TERUBONG - JETI: timetable changed
+- Route 202 (rapid-bus-penang:30000006), To JETI - PAYA TERUBONG: timetable changed
+- Route 202 (rapid-bus-penang:30000006), To PAYA TERUBONG - JETI: timetable changed
+- Route 203 (rapid-bus-penang:30000007), To AIR ITAM - JETI: timetable changed
+- Route 203 (rapid-bus-penang:30000007), To JETI - AIR ITAM: timetable changed
+- Route 204 (rapid-bus-penang:30000008), To BUKIT BENDERA -JETI: timetable changed
+- Route 204 (rapid-bus-penang:30000008), To JETI- BKT.BENDERA: timetable changed
+- Route 206 (rapid-bus-penang:30000009), To JETI - TESCO: timetable changed
+- Route 206 (rapid-bus-penang:30000009), To LOTUS - JETI: timetable changed
+- Route 301 (rapid-bus-penang:30000010), To JETI - RELAU: timetable changed
+- Route 301 (rapid-bus-penang:30000010), To RELAU - JETI: timetable changed
+- Route 302 (rapid-bus-penang:30000012), To BATU MAUNG - JETI: timetable changed
+- Route 302 (rapid-bus-penang:30000012), To JETI - BATU MAUNG: timetable changed
+- Route 303 (rapid-bus-penang:30000013), To BUKIT GEDUNG - JETI: timetable changed
+- Route 303 (rapid-bus-penang:30000013), To JETI - BUKIT GEDUNG: timetable changed
+- Route 304 (rapid-bus-penang:30000014), To BKT.GEDUNG - GURNEY: timetable changed
+- Route 304 (rapid-bus-penang:30000014), To GURNEY- BKT.GEDUNG: timetable changed
+- Route 306 (rapid-bus-penang:30000016), To AIRPORT- HOSPITAL: timetable changed
+- Route 306 (rapid-bus-penang:30000016), To HOSPITAL- AIRPORT: timetable changed
+- Route 308 (rapid-bus-penang:30000018), To GERTAK SANGGUL - SG.NIBONG: timetable changed
+- Route 308 (rapid-bus-penang:30000018), To SG.NIBONG - GERTAK SANGGUL: timetable changed
+- Route 401 (rapid-bus-penang:30000019), To JETI - TELUK KUMBAR: timetable changed
+- Route 401 (rapid-bus-penang:30000019), To TELUK KUMBAR - JETI: timetable changed
+- Route 401E (rapid-bus-penang:30000020), To BLK.PULAU - JETI (EKS): timetable changed
+- Route 401E (rapid-bus-penang:30000020), To JETI - BLK.PULAU (EKS): timetable changed
+- Route 403 (rapid-bus-penang:30000021), To BLK.PULAU - P.BETONG: timetable changed
+- Route 404 (rapid-bus-penang:30000022), To BLK.PULAU - P.ACHEH: timetable changed
+- Route 502 (rapid-bus-penang:30000024), To BALIK PULAU - JETI: timetable changed
+- Route 502 (rapid-bus-penang:30000024), To JETI - BALIK PULAU: timetable changed
+- Route 601 (rapid-bus-penang:30000026), To KEPALA BATAS - P.SENTRAL: timetable changed
+- Route 601 (rapid-bus-penang:30000026), To P.SENTRAL - KEPALA BATAS: timetable changed
+- Route 603 (rapid-bus-penang:30000027), To KUALA MUDA - PENANG SENTRAL: timetable changed
+- Route 603 (rapid-bus-penang:30000027), To PENANG SENTRAL - KUALA MUDA: timetable changed
+- Route 604 (rapid-bus-penang:30000028), To DESA MURNI - P.SENTRAL: timetable changed
+- Route 604 (rapid-bus-penang:30000028), To P.SENTRAL - DESA MURNI: timetable changed
+- Route 605 (rapid-bus-penang:30000031), To PEKAN DARAT - PENANG SENTRAL: timetable changed
+- Route 605 (rapid-bus-penang:30000031), To PENANG SENTRAL - PEKAN DARAT: timetable changed
+- Route 606 (rapid-bus-penang:30000032), To BM - KEPALA BATAS: timetable changed
+- Route 606 (rapid-bus-penang:30000032), To KEPALA BATAS - BM: timetable changed
+- Route 701 (rapid-bus-penang:30000036), To BM - P.SENTRAL: timetable changed
+- Route 701 (rapid-bus-penang:30000036), To PENANG SENTRAL - BM: timetable changed
+- Route 702 (rapid-bus-penang:30000037), To BM - P.SENTRAL: timetable changed
+- Route 702 (rapid-bus-penang:30000037), To P.SENTRAL - BM: timetable changed
+- Route 703 (rapid-bus-penang:30000038), To PG SENTRAL - SEBERANG JAYA: timetable changed
+- Route 703 (rapid-bus-penang:30000038), To SEBERANG JAYA - PENANG SENTRAL: timetable changed
+- Route 708 (rapid-bus-penang:30000040), To BM - JUNJUNG: timetable changed
+- Route 708 (rapid-bus-penang:30000040), To JUNJUNG - BM: timetable changed
+- Route 709 (rapid-bus-penang:30000041), To MACHANG BUBOK - PENANG SENTRAL: timetable changed
+- Route 709 (rapid-bus-penang:30000041), To PG SENTRAL - MACANG BUBUK: timetable changed
+- Route 801 (rapid-bus-penang:30000042), To NIBONG TEBAL - P.SENTRAL: timetable changed
+- Route 801 (rapid-bus-penang:30000042), To P.SENTRAL - NIBONG TEBAL: timetable changed
+- Route 802 (rapid-bus-penang:30000043), To BM - NIBONG TEBAL: timetable changed
+- Route 802 (rapid-bus-penang:30000043), To NIBONG TEBAL - BM: timetable changed
+- Route EB80 (rapid-bus-penang:30000045), To B'WORTH-PARIT BUNTAR: timetable changed
+- Route EB80 (rapid-bus-penang:30000045), To PARIT BUNTAR-B'WORTH: timetable changed
+- Route EB60 (rapid-bus-penang:30000046), To B'WORTH - SG.PETANI: timetable changed
+- Route EB60 (rapid-bus-penang:30000046), To SG.PETANI - B'WORTH: timetable changed
+- Route 11 (rapid-bus-penang:30000048), To BATU LANCHANG - JETI: timetable changed
+- Route 11 (rapid-bus-penang:30000048), To JETI - BATU LANCHANG: timetable changed
+- Route 12 (rapid-bus-penang:30000049), To JETI - BANDAR SRI PINANG: timetable changed
+- Route 13 (rapid-bus-penang:30000050), To LOTUS - PAYA TERUBONG: timetable changed
+- Route 13 (rapid-bus-penang:30000050), To PAYA TERUBONG - LOTUS: timetable changed
+- Route CAT (rapid-bus-penang:30000051), To PENANG FREE CAT BUS: timetable changed
+- Route 613 (rapid-bus-penang:30000089), To PADANG SERAI - PENANG SENTRAL: timetable changed
+- Route 613 (rapid-bus-penang:30000089), To PENANG SENTRAL - PADANG SERAI: timetable changed
+- Route CT13 (rapid-bus-penang:30000100), To CAT BRIDGE - FIZ 1.2  & 3: timetable changed
+- Route CT13 (rapid-bus-penang:30000100), To CAT BRIDGE - FIZ 1.2.3: timetable changed
+- Route CT13 (rapid-bus-penang:30000100), To CAT BRIDGE - FIZ 4 & BLIP: timetable changed
+- Route CT13 (rapid-bus-penang:30000100), To CAT BRIDGE : BAYAN BARU - SUNWAY S.JAYA: timetable changed
+- Route CT13 (rapid-bus-penang:30000100), To CAT BRIDGE : SUNWAY S.JAYA - BAYAN BARU: timetable changed
+- Route C13A (rapid-bus-penang:30000103), To FIZ 1. 2 & 3 - SUNWAY: timetable changed
+- Route C13A (rapid-bus-penang:30000103), To SUNWAY S.JAYA - FIZ 1. 2 & 3: timetable changed
+- Route C13C (rapid-bus-penang:30000104), To FIZ 4 & BLIP - SUNWAY: timetable changed
+- Route C13C (rapid-bus-penang:30000104), To SUNWAY - FIZ 4 & BLIP: timetable changed
+- Route CT14 (rapid-bus-penang:30000117), To BUKIT MERTAJAM - KOMTAR: timetable changed
+- Route CT14 (rapid-bus-penang:30000117), To KOMTAR - BUKIT MERTAJAM: timetable changed
+- Route T310 (rapid-bus-penang:30000119), To BUKIT JAMBUL - QUEENSBAY MALL: timetable changed
+- Route CT15 (rapid-bus-penang:30000139), To CAT HOSPITAL: timetable changed
+- Route T713 (rapid-bus-penang:30000140), To BM - MEGAMALL PINANG: timetable changed
+- Route T713 (rapid-bus-penang:30000140), To MEGAMALL PINANG - BM: timetable changed
+
+## 2026-12-30: klang-valley
+
+- Route T808 (rapid-bus-mrtfeeder:30000009), To MRT SURIAN - SEK 11 KOTA DAMANSARA: timetable changed
+- Route T811 (rapid-bus-mrtfeeder:30000010), To MRT BANDAR UTAMA - MUTIARA TROPICANA: timetable changed
+- Route T812 (rapid-bus-mrtfeeder:30000011), To MRT BANDAR UTAMA - TAMAN TUN DR ISMAIL (NORTH) / KG SG PENCHALA: timetable, travel time changed
+- Route T815 (rapid-bus-mrtfeeder:30000016), To MRT PHILEO DAMANSARA - UNIVERSITI MALAYA: timetable, travel time changed
+- Route T816 (rapid-bus-mrtfeeder:30000025), To MRT PHILEO DAMANSARA - SS2: timetable changed
+- Route T817 (rapid-bus-mrtfeeder:30000026), To MRT PUSAT BANDAR DAMANSARA - MIDVALLEY: timetable changed
+- Route T818 (rapid-bus-mrtfeeder:30000027), To DESA SRI HARTAMAS - MRT SEMANTAN: timetable, travel time changed
+- Route T821 (rapid-bus-mrtfeeder:30000030), To MRT SEMANTAN - KOMPLEKS MAHKAMAH JALAN DUTA: timetable changed
+- Route T415 (rapid-bus-mrtfeeder:30000036), To MRT BANDAR TUN HUSSEIN ONN PINTU B - MAHKOTA CHERAS: timetable changed
+- Route T409 (rapid-bus-mrtfeeder:30000038), To MRT TAMAN MUTIARA - TAMAN SUPREME / KETUMBAR HILL: timetable changed
+- Route T410 (rapid-bus-mrtfeeder:30000040), To MRT TAMAN CONNAUGHT - BANDAR TASIK SELATAN: timetable changed
+- Route T411 (rapid-bus-mrtfeeder:30000041), To MRT TAMAN CONNAUGHT - TAMAN CHERAS AWANA: timetable changed
+- Route T413 (rapid-bus-mrtfeeder:30000044), To MRT TAMAN SUNTEX - TAMAN KEMACAHAYA: timetable changed
+- Route T414 (rapid-bus-mrtfeeder:30000045), To MRT SRI RAYA - TAMAN TUN PERAK / TAMAN MEGAH: timetable changed
+- Route T416 (rapid-bus-mrtfeeder:30000046), To MRT BATU SEBELAS CHERAS - TAMAN CHERAS JAYA: timetable changed
+- Route T412 (rapid-bus-mrtfeeder:30000056), To MRT TAMAN CONNAUGHT - ALAM DAMAI: timetable changed
+- Route T400 (rapid-bus-mrtfeeder:30000057), To MRT COCHRANE - BANDAR TUN RAZAK: timetable, travel time changed
+- Route T401 (rapid-bus-mrtfeeder:30000058), To MRT COCHRANE - BANDAR SRI PERMAISURI: timetable changed
+- Route T802 (rapid-bus-mrtfeeder:30000060), To MRT KWASA SENTRAL - SUBANG BESTARI: timetable, travel time changed
+- Route T804 (rapid-bus-mrtfeeder:30000062), To MRT KWASA SENTRAL - SUBANG PERDANA: timetable changed
+- Route T408 (rapid-bus-mrtfeeder:30000064), To MRT TAMAN MUTIARA - TAMAN SEGAR PERDANA: timetable changed
+- Route T803 (rapid-bus-mrtfeeder:30000067), To MRT KWASA SENTRAL - SUBANG SURIA: timetable, travel time changed
+- Route T852 (rapid-bus-mrtfeeder:30000068), To MRT SEMANTAN - MONT KIARA: timetable changed
+- Route T417 (rapid-bus-mrtfeeder:30000069), To MRT BATU 11 CHERAS - TAMAN KARUNMAS: timetable changed
+- Route T352 (rapid-bus-mrtfeeder:30000075), To MRT COCHRANE - TAMAN SHAMELIN: timetable changed
+- Route T805 (rapid-bus-mrtfeeder:30000085), To MRT KOTA DAMANSARA - SEKSYEN 4 & 5: timetable changed
+- Route T104 (rapid-bus-mrtfeeder:30000091), To MRT KAMPUNG SELAMAT - KAMPUNG BARU SG BULOH: timetable changed
+- Route T813 (rapid-bus-mrtfeeder:30000092), To MRT TAMAN TUN DR ISMAIL - SS22: timetable changed
+- Route T814 (rapid-bus-mrtfeeder:30000093), To MRT TTDI - TTDI: timetable changed
+- Route T453 (rapid-bus-mrtfeeder:30000094), To MRT BUKIT DUKUNG - BANDAR SG. LONG: timetable changed
+- Route T455 (rapid-bus-mrtfeeder:30000096), To MRT BUKIT DUKUNG - TAMAN SUTERA CHERAS: timetable changed
+- Route T305 (rapid-bus-mrtfeeder:30000097), To MRT TAMAN MIDAH PINTU B - SRI NILAM: timetable, travel time changed
+- Route T402 (rapid-bus-mrtfeeder:30000098), To MRT TAMAN MIDAH PINTU A - LRT SALAK SELATAN: timetable changed
+- Route T461 (rapid-bus-mrtfeeder:30000100), To MRT KAJANG PINTU A - TAMAN KAJANG UTAMA: timetable changed
+- Route T462 (rapid-bus-mrtfeeder:30000101), To MRT KAJANG PINTU A - SEKSYEN 8 BANGI: timetable, travel time changed
+- Route T463 (rapid-bus-mrtfeeder:30000102), To MRT KAJANG PINTU A - BANGI SEKSYEN 4: timetable, travel time changed
+- Route T810 (rapid-bus-mrtfeeder:30000105), To MRT MUTIARA DAMANSARA - BUKIT LANJAN: timetable changed
+- Route T809 (rapid-bus-mrtfeeder:30000106), To MRT MUTIARA DAMANSARA - DAMANSARA PERDANA: timetable changed
+- Route T457 (rapid-bus-mrtfeeder:30000115), To MRT STADIUM KAJANG PINTU A - PRIMA SAUJANA: timetable, travel time changed
+- Route T458 (rapid-bus-mrtfeeder:30000116), To MRT STADIUM KAJANG PINTU A - TAMAN INDAH: timetable, travel time changed
+- Route T459 (rapid-bus-mrtfeeder:30000117), To MRT STADIUM KAJANG - TAMAN JASMIN: timetable changed
+- Route T460 (rapid-bus-mrtfeeder:30000118), To MRT STADIUM KAJANG - BANDAR TEKNOLOGI: timetable changed
+- Route T100 (rapid-bus-mrtfeeder:30000120), To MRT SUNGAI BULOH - MASJID HOSPITAL SUNGAI BULOH: timetable, travel time changed
+- Route T101 (rapid-bus-mrtfeeder:30000121), To MRT SUNGAI BULOH - BUKIT RAHMAN PUTRA: timetable changed
+- Route T102 (rapid-bus-mrtfeeder:30000122), To MRT SUNGAI BULOH - AMAN PUTRI: timetable changed
+- Route T105 (rapid-bus-mrtfeeder:30000124), To MRT SUNGAI BULOH - TAMAN IMPIAN INDAH: timetable, travel time changed
+- Route T807 (rapid-bus-mrtfeeder:30000125), To MRT SURIAN - ARA DAMANSARA: timetable, travel time changed
+- Route T407 (rapid-bus-mrtfeeder:30000127), To MRT TUN RAZAK EXCHANGE - TAMAN MALURI / DESA PANDAN: timetable changed
+- Route T451 (rapid-bus-mrtfeeder:30000128), To MRT STADIUM KAJANG PINTU A - UKM BANGI: timetable changed
+- Route T464 (rapid-bus-mrtfeeder:30000129), To MRT STADIUM KAJANG - TERAS JERNANG: timetable changed
+- Route T801 (rapid-bus-mrtfeeder:30000130), To MRT KWASA SENTRAL - SEKSYEN 6. 7. 8. 9 KOTA DAMANSARA: timetable, travel time changed
+- Route T772 (rapid-bus-mrtfeeder:30000131), To MRT KWASA SENTRAL - BUKIT SUBANG: timetable changed
+- Route T106 (rapid-bus-mrtfeeder:30000132), To MRT SRI DAMANSARA BARAT - BANDAR SRI DAMANSARA: timetable changed
+- Route T107 (rapid-bus-mrtfeeder:30000133), To MRT SRI DAMANSARA SENTRAL - TAMAN WANGSA PERMAI: timetable, travel time changed
+- Route T108 (rapid-bus-mrtfeeder:30000134), To MRT SRI DAMANSARA SENTRAL - BANDAR MENJALARA: timetable changed
+- Route T109 (rapid-bus-mrtfeeder:30000135), To MRT SRI DAMANSARA SENTRAL - DESA PARKCITY: timetable, travel time changed
+- Route T110 (rapid-bus-mrtfeeder:30000136), To MRT SRI DAMANSARA TIMUR - TMN DESA JAYA/DESA AMAN PURI: timetable changed
+- Route T114 (rapid-bus-mrtfeeder:30000140), To MRT METRO PRIMA - BANDAR BARU SELAYANG: timetable changed
+- Route T115 (rapid-bus-mrtfeeder:30000141), To MRT KEPONG BARU - TAMAN SRI SINAR: timetable changed
+- Route T117 (rapid-bus-mrtfeeder:30000143), To MRT JINJANG - TAMAN SRI SEGAMBUT: timetable changed
+- Route T103 (rapid-bus-mrtfeeder:30000145), To MRT DAMANSARA DAMAI - SUTERA DAMANSARA: timetable changed
+- Route T180 (rapid-bus-mrtfeeder:30000147), To MRT SENTUL BARAT - BANDAR BARU SENTUL/TAMAN DATO SENU: timetable, travel time changed
+- Route T504 (rapid-bus-mrtfeeder:30000150), To MRT CYBERJAYA UTARA - CYBER 11: timetable changed
+- Route T505 (rapid-bus-mrtfeeder:30000151), To MRT CYBERJAYA UTARA - TAMAN PINGGIRAN CYBER: timetable changed
+- Route T506 (rapid-bus-mrtfeeder:30000152), To MRT CYBERJAYA CITY CENTRE - CYBER 10: timetable changed
+- Route T507 (rapid-bus-mrtfeeder:30000153), To MRT CYBERJAYA CITY CENTRE - CYBERJAYA TRANSPORT TERMINAL: timetable changed
+- Route T509 (rapid-bus-mrtfeeder:30000154), To MRT PUTRAJAYA SENTRAL - PRESINT 16/ALAMANDA: timetable changed
+- Route T544 (rapid-bus-mrtfeeder:30000156), To MRT PUTRA PERMAI - TAMAN LESTARI PUTRA: timetable changed
+- Route T561 (rapid-bus-mrtfeeder:30000158), To MRT SERDANG RAYA UTARA - THE PARK BUKIT SERDANG: timetable changed
+- Route T585 (rapid-bus-mrtfeeder:30000161), To MRT KUCHAI - TAMAN DESA: timetable, travel time changed
+- Route T586 (rapid-bus-mrtfeeder:30000162), To MRT KUCHAI - TAMAN OVERSEA UNION: timetable changed
+- Route T587 (rapid-bus-mrtfeeder:30000163), To MRT KUCHAI - DESA PETALING: timetable changed
+- Route T588 (rapid-bus-mrtfeeder:30000164), To MRT KUCHAI - JALAN KLANG LAMA: timetable changed
+- Route T543 (rapid-bus-mrtfeeder:30000165), To MRT TAMAN EQUINE - PPR PINGGIRAN BUKIT JALIL: timetable changed
+- Route T568 (rapid-bus-mrtfeeder:30000166), To MRT UPM - DE CENTRUM MALL: timetable, travel time changed
+- Route T566 (rapid-bus-mrtfeeder:30000167), To MRT UPM - TAMAN BUKIT SERDANG/UNIVERSITI INDAH: timetable, travel time changed
+- Route T567 (rapid-bus-mrtfeeder:30000168), To MRT UPM - TAMAN SRI SERDANG/FAKULTI KEJURUTERAAN: timetable changed
+- Route T418 (rapid-bus-mrtfeeder:30000169), To MRT CHAN SOW LIN - KENANGA MALL: timetable changed
+- Route T419 (rapid-bus-mrtfeeder:30000170), To MRT CHAN SOW LIN - RAZAK MANSION: timetable changed
+- Route T589 (rapid-bus-mrtfeeder:30000171), To MRT TAMAN NAGA EMAS - BANDAR BARU SRI PETALING/SALAK SOUTH GARDEN: timetable changed
+- Route T559 (rapid-bus-mrtfeeder:30000172), To MRT SUNGAI BESI - KAMPUNG MALAYSIA TAMBAHAN: timetable changed
+- Route T560 (rapid-bus-mrtfeeder:30000173), To MRT SUNGAI BESI - BANDAR TASIK SELATAN: timetable changed
+- Route T565 (rapid-bus-mrtfeeder:30000174), To MRT SERDANG JAYA - THE MINES: timetable changed
+- Route T511 (rapid-bus-mrtfeeder:30000176), To MRT PUTRAJAYA SENTRAL - PRESINT 4: timetable changed
+- Route T545 (rapid-bus-mrtfeeder:30000180), To MRT PUTRA PERMAI - LRT PUCHONG PERDANA via TERMINAL PUCHONG UTAMA: timetable changed
+- Route T569 (rapid-bus-mrtfeeder:30000181), To MRT SERDANG JAYA - MRT BATU 11 CHERAS: timetable changed
+- Route T152 (rapid-bus-mrtfeeder:30000183), To MRT METRO PRIMA - PUSAT BANDAR SELAYANG: timetable changed
+- Route T121 (rapid-bus-mrtfeeder:30000184), To MRT SRI DELIMA - TAMAN WAHYU: timetable changed
+- Route T154 (rapid-bus-mrtfeeder:30000185), To MRT SUNGAI BULOH - KUANG: timetable, travel time changed
+- Route T155 (rapid-bus-mrtfeeder:30000186), To MRT SUNGAI BULOH - PINEWOOD COURT: timetable changed
+- Route T155 (rapid-bus-mrtfeeder:30000186), To PINEWOOD COURT - MRT SUNGAI BULOH: timetable changed
+- Route T465 (rapid-bus-mrtfeeder:30000187), To MRT STADIUM KAJANG - JADE HILLS: timetable, travel time changed
+
 ## 2026-12-29: seremban
 
 - Renamed stop 52 (mybas-seremban-a): NILAI SENTRAL → ERA BARU
