@@ -1,7 +1,7 @@
 """Turn data.gov.my GTFS zips into data/<map>.json (standard library only)."""
 import csv, io, json, math, os, re, time, zipfile, urllib.request
 import changes
-from datetime import datetime, timezone
+from datetime import timedelta, datetime, timezone
 
 BASE = "https://api.data.gov.my/gtfs-static/"
 P = "prasarana?category="
@@ -101,20 +101,67 @@ def own_lines(key):
                 out.setdefault(route, []).append([[round(p[1], 5), round(p[0], 5)] for p in g["coordinates"]])
     return out
 
+def services(z):
+    """Each service's weekdays and, where the feed has usable ones, its actual dates."""
+    weekdays, dates = {}, {}
+    day = lambda t: datetime.strptime(t.strip(), "%Y%m%d").date()
+    if "calendar.txt" in z.namelist():
+        for r in rows(z, "calendar.txt"):
+            sid = r["service_id"]
+            on = weekdays[sid] = {i for i, d in enumerate(DAYS) if r.get(d) == "1"}
+            try: a, b = day(r["start_date"]), day(r["end_date"])
+            except (KeyError, ValueError): continue
+            if a == b and len(on) > 1: continue      # placeholder dates: label by weekday only
+            dates[sid] = {a + timedelta(n) for n in range((b-a).days + 1) if (a + timedelta(n)).weekday() in on}
+    if "calendar_dates.txt" in z.namelist():
+        for r in rows(z, "calendar_dates.txt"):
+            sid, d = r["service_id"], day(r["date"])
+            if r["exception_type"] == "1": dates.setdefault(sid, set()).add(d)
+            else: dates.get(sid, set()).discard(d)
+    return weekdays, dates
+
+def weekday_text(on):
+    return day_label({d: "1" if i in on else "0" for i, d in enumerate(DAYS)})
+
+def date_label(dates):
+    """For example: Sat, Sun, 2 Jan to 31 Jan, also Fri 1 Jan."""
+    ds = sorted(dates)
+    short = lambda d: f"{d.day} {d:%b}"
+    full = lambda d: f"{d:%a} {short(d)}"
+    if len(ds) <= 4: return ", ".join(map(full, ds))
+    span = [ds[0] + timedelta(n) for n in range((ds[-1]-ds[0]).days + 1)]
+    usual = {w for w in range(7)
+             if sum(d.weekday() == w for d in dates) * 2 > sum(d.weekday() == w for d in span)}
+    main = [d for d in ds if d.weekday() in usual]
+    if not main: return ", ".join(map(full, ds))
+    text = f"{weekday_text(usual)}, {short(main[0])} to {short(main[-1])}"
+    skipped = [d for d in span if main[0] <= d <= main[-1] and d.weekday() in usual and d not in dates]
+    extra = [d for d in ds if d.weekday() not in usual]
+    if skipped: text += ", except " + ", ".join(map(short, skipped))
+    if extra: text += ", also " + ", ".join(map(full, extra))
+    return text
+
 def timetable(ids, trips, times, freq, calendar):
-    """Departures from the first stop, grouped by the days they run."""
-    days = {}
+    """Departures from the first stop. Identical timetables share one entry."""
+    weekdays, dates = calendar
+    by_service = {}
     for tid in ids:
         first = times[tid][0]
-        label = calendar.get(trips[tid].get("service_id"), "Days not stated")
-        d = days.setdefault(label, (set(), set()))
-        if tid in freq:
-            for start, end, every in freq[tid]:
-                d[1].add((start, end, every))
+        d = by_service.setdefault(trips[tid].get("service_id"), (set(), set()))
+        if tid in freq: d[1].update(freq[tid])
         elif first[3] is not None: d[0].add(first[3])
-    return [{"days": k, "times": [clock(t) for t in sorted(v[0])],
-             "every": [[clock(a), clock(b), round(h/60)] for a, b, h in sorted(v[1])]}
-            for k, v in sorted(days.items()) if v[0] or v[1]]
+    same = {}
+    for sid, (at, every) in by_service.items():
+        if at or every: same.setdefault((tuple(sorted(at)), tuple(sorted(every))), []).append(sid)
+    out = []
+    for (at, every), sids in same.items():
+        ds = set().union(*(dates.get(s, set()) for s in sids))
+        parts = [date_label(ds)] if ds else []
+        undated = set().union(*(weekdays.get(s, set()) for s in sids if not dates.get(s)))
+        if undated or not ds: parts.append(weekday_text(undated) if undated else "Days not stated")
+        out.append((min(ds, default=datetime.max.date()), "; ".join(parts),
+                    {"times": [clock(t) for t in at], "every": [[clock(a), clock(b), round(h/60)] for a, b, h in every]}))
+    return [{"days": label, **body} for _, label, body in sorted(out, key=lambda x: x[:2])]
 
 def read_feed(z, feed, stops, routes, own):
     """Add one feed's stops and routes to the map's two lists."""
@@ -138,13 +185,11 @@ def read_feed(z, feed, stops, routes, own):
             secs(r.get("arrival_time", "")), secs(r.get("departure_time", ""))))
 
     for v in times.values(): v.sort(key=lambda x: x[0])
-    freq, calendar = {}, {}
+    freq, calendar = {}, services(z)
     if "frequencies.txt" in z.namelist():
         for r in rows(z, "frequencies.txt"):
             a, b, h = secs(r["start_time"]), secs(r["end_time"]), int(r["headway_secs"] or 0)
             if a is not None and b is not None and h: freq.setdefault(r["trip_id"], []).append((a, b, h))
-    if "calendar.txt" in z.namelist():
-        calendar = {r["service_id"]: day_label(r) for r in rows(z, "calendar.txt")}
 
     before = len(routes)
     patterns = {}   # route -> (direction, headsign) -> Counter of (shape, stop ids)
