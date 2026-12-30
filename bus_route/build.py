@@ -124,9 +124,9 @@ def weekday_text(on):
     return day_label({d: "1" if i in on else "0" for i, d in enumerate(DAYS)})
 
 def date_label(dates):
-    """For example: Sat, Sun, 2 Jan to 31 Jan, also Fri 1 Jan."""
+    """For example: Sat, Sun, 2 Jan 2027 to 31 Jan 2027, also Fri 1 Jan 2027."""
     ds = sorted(dates)
-    short = lambda d: f"{d.day} {d:%b}"
+    short = lambda d: f"{d.day} {d:%b %Y}"
     full = lambda d: f"{d:%a} {short(d)}"
     if len(ds) <= 4: return ", ".join(map(full, ds))
     span = [ds[0] + timedelta(n) for n in range((ds[-1]-ds[0]).days + 1)]
