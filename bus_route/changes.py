@@ -38,7 +38,7 @@ def compare(old, new):
         for w in sorted(wa.keys() & wb.keys()):
             checks = {
                 "stop sequence": lambda data, stops: [stops[i][0] for i in data["stops"]],
-                "timetable": lambda data, stops: data.get("table"),
+                "timetable": lambda data, stops: sorted({json.dumps([t["times"], t["every"]]) for t in data.get("table", [])}),
                 "travel time": lambda data, stops: data.get("mins"),
                 "route path": lambda data, stops: data.get("line"),
             }
