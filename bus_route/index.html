@@ -102,7 +102,10 @@ function list(){
   $("list").replaceChildren(...routes.filter(r=>`${r.label} ${r.long}`.toLowerCase().includes(v)).map(r=>{
     const b=document.createElement("button"); b.className="item"; b.type="button"; b.innerHTML=chip(r); b.onclick=()=>go(r.id); return b;}));
 }
-function pick(id){
+let listTop=0;                                   // where the route list was scrolled to
+function pick(id,fresh){
+  const side=document.querySelector("aside");
+  if(!$("browse").hidden) listTop=fresh?0:side.scrollTop;
   route=routes.find(r=>r.id===id);
   if(route){
     $("title").innerHTML=chip(route);
@@ -111,7 +114,8 @@ function pick(id){
     $("wiki").href=`https://mypt.miraheze.org/wiki/${encodeURIComponent(route.label.trim().replace(/\s+/g,"_"))}_(${kind})`;
     $("dir").replaceChildren(...route.dirs.map((d,n)=>new Option(`${d.name} (${d.stops.length} stops)`,n)));
   }
-  draw(true);
+  draw(!!route||fresh);                          // going back to the list keeps the map view
+  side.scrollTop=route?0:listTop;
 }
 async function load(){
   const [a,...rest]=location.hash.slice(1).split("/"), key=AREAS[a]?a:"klang-valley", id=decodeURIComponent(rest.join("/"));
@@ -129,7 +133,7 @@ async function load(){
     routes.forEach((r,n)=>r.dirs.forEach(x=>x.stops.forEach(i=>served[i].add(n))));
     $("status").textContent=`${routes.length} routes, ${stops.length} stops, updated ${d.updated}`;
     $("allStops").checked=!routes.length;
-    list(); pick(id);
+    list(); pick(id,true);
   }catch{ if(key===current) $("status").textContent="No data for this map yet. Run the “Update bus route data” workflow on GitHub, then reload."; }
 }
 $("q").oninput=list;
