@@ -46,7 +46,7 @@ summary{cursor:pointer;font-weight:700;margin:8px 0}
 </aside></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-const AREAS={"klang-valley":"Klang Valley",penang:"Penang",kangar:"Kangar","alor-setar":"Alor Setar","kota-bharu":"Kota Bharu","kuala-terengganu":"Kuala Terengganu",ipoh:"Ipoh",seremban:"Seremban",melaka:"Melaka",johor:"Johor Bahru",kuching:"Kuching"};
+const AREAS={"klang-valley":"Klang Valley",penang:"Penang","kangar-alor-setar":"Kangar & Alor Setar","kota-bharu":"Kota Bharu","kuala-terengganu":"Kuala Terengganu",ipoh:"Ipoh",seremban:"Seremban",melaka:"Melaka",johor:"Johor Bahru",kuching:"Kuching"};
 const NEAR=15; // metres: stops this close share one popup
 const $=id=>document.getElementById(id);
 const map=L.map("map",{preferCanvas:true}).setView([4,102],6);
@@ -119,7 +119,7 @@ function pick(id,fresh){
   side.scrollTop=route?0:listTop;
 }
 async function load(){
-  const [a,...rest]=location.hash.slice(1).split("/"), key=AREAS[a]?a:"klang-valley", id=decodeURIComponent(rest.join("/"));
+  const [a,...rest]=location.hash.slice(1).replace(/^(kangar|alor-setar)(?=\/|$)/,"kangar-alor-setar").split("/"), key=AREAS[a]?a:"klang-valley", id=decodeURIComponent(rest.join("/"));
   if(key===current&&routes.length) return pick(id);
   current=key; $("area").value=key; $("q").value="";
   stops=[]; routes=[]; served=[]; route=null; list(); draw();

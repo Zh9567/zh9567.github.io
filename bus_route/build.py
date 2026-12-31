@@ -8,7 +8,8 @@ P = "prasarana?category="
 MAPS = {
     "klang-valley": [P+"rapid-bus-kl", P+"rapid-bus-mrtfeeder"],
     "penang": [P+"rapid-bus-penang"],
-    **{c: ["mybas-"+c] for c in ["kangar","alor-setar","kota-bharu","kuala-terengganu","ipoh"]},
+    "kangar-alor-setar": ["mybas-kangar", "mybas-alor-setar"],
+    **{c: ["mybas-"+c] for c in ["kota-bharu","kuala-terengganu","ipoh"]},
     "seremban": ["mybas-seremban-a", "mybas-seremban-b"],
     **{c: ["mybas-"+c] for c in ["melaka","johor","kuching"]},
 }
