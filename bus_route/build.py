@@ -245,9 +245,19 @@ def read_feed(z, feed, stops, routes, own):
                          "approx": approx, "km": round(metres(line or [stops[i][2:4] for i in order]) / 1000, 1),
                          "mins": mins, "range": span, "at": offsets, "table": timetable(every, trips, times, freq, calendar)})
         if not dirs: continue
+        long = r.get("route_long_name", "")
+        if name in ("rapid-bus-mrtfeeder", "rapid-bus-penang") and long.strip() in ("", label):
+            # these feeds only repeat the code, so take the name from the trips' headsign
+            signs = [(t.get("direction_id", ""), t.get("trip_headsign", "").strip())
+                     for t in trips.values() if t["route_id"] == r["route_id"]]
+            signs = [x for x in signs if x[1]]
+            if signs:
+                first = min(d for d, _ in signs)
+                usual = [h for d, h in signs if d == first]
+                long = max(sorted(set(usual)), key=usual.count)
         color = r.get("route_color", "").lstrip("#")
         routes.append({"id": name + ":" + r["route_id"], "label": label,
-                       "long": r.get("route_long_name", ""),
+                       "long": long,
                        "color": "#" + color if len(color) == 6 and color.upper() != "FFFFFF" else "",
                        "dirs": dirs})
 
