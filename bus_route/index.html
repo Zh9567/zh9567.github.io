@@ -31,14 +31,15 @@ ol{padding-left:2.2em;margin:6px 0}ol .item{border:0;padding:4px 0}
 @media(max-width:640px){main{flex-direction:column}#map{flex:none;height:55%}aside{width:100%;flex:1}}
 summary{cursor:pointer;font-weight:700;margin:8px 0}
 .times span{display:inline-block;min-width:3.4em;margin:2px 4px 2px 0}
+#tools{position:sticky;top:0;z-index:1;background:var(--bg);padding:4px 0;border-bottom:1px solid #8884}
 </style></head><body>
 <header><img id="logo" src="https://zh9567.github.io/zh9567mapping_logo.png" alt="Zh9567 Mapping" onerror="this.remove()"><h1>Bus route viewer</h1>
 <select id="area" aria-label="Choose a map"></select>
 <button id="loc" type="button">📍 My location</button></header>
 <div id="status" role="status"></div>
 <main><div id="map"></div><aside>
-<div id="browse"><input id="q" type="search" placeholder="Search route number or name" aria-label="Search routes">
-<label><input id="allLines" type="checkbox" checked> All route lines</label><label><input id="allStops" type="checkbox"> All stops</label>
+<div id="browse"><div id="tools"><input id="q" type="search" placeholder="Search route number or name" aria-label="Search routes">
+<label><input id="allLines" type="checkbox" checked> All route lines</label><label><input id="allStops" type="checkbox"> All stops</label></div>
 <div id="list"></div></div>
 <div id="detail" hidden><p><button id="back" type="button">All routes</button></p><h2 id="title"></h2>
 <select id="dir" aria-label="Direction"></select><p id="facts"></p><p><a id="wiki" target="_blank" rel="noopener">Read about this route on Malaysian Public Transport Wiki</a></p><small id="note"></small><details id="tt"><summary>Timetable</summary><div id="times"></div></details><h3>Stops</h3><ol id="seq"></ol></div>
