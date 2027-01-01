@@ -1,5 +1,142 @@
 # Bus data changes
 
+## 2027-01-01: johor
+
+- New stop: Opp AEON Taman Universiti 2 (04197, mybas-johor)
+- New stop: Aeon Taman Universiti 2 (12468, mybas-johor)
+- New stop: Aeon Taman Universiti 3 (14328, mybas-johor)
+- Removed stop: Opp Masjid Tan Sri Ainuddin (04317, mybas-johor)
+- Removed stop: Opp Kelab Sukan dan Rekreasi Taman Unive (04318, mybas-johor)
+- Removed stop: Perpustakaan Awam Taman Universiti (04320, mybas-johor)
+- Removed stop: Opp Pangsapuri Meranti (04321, mybas-johor)
+- Removed stop: U MALL (04322, mybas-johor)
+- Removed stop: SImpang Jalan Kemuliaan 30 (04345, mybas-johor)
+- Removed stop: SK Taman Universiti 3 (04347, mybas-johor)
+- Removed stop: Surau Al Mukminun Taman U (04351, mybas-johor)
+- Removed stop: SK Taman Universiti 1 (04353, mybas-johor)
+- Removed stop: Opp AEON Taman Universiti (04354, mybas-johor)
+- Removed stop: Masjid Tan Sri Ainuddin Taman U (04363, mybas-johor)
+- Removed stop: SK Taman Universiti 4 (04365, mybas-johor)
+- Removed stop: Medan Selera MBIP (04366, mybas-johor)
+- Removed stop: SImpang Jalan Kemuliaan 21 (04369, mybas-johor)
+- Removed stop: Surau Al Falah Taman U (04370, mybas-johor)
+- Removed stop: Jalan Penyiaran (04371, mybas-johor)
+- Removed stop: SK Taman Universiti 2 (04373, mybas-johor)
+- Removed stop: SA Taman Universiti (04374, mybas-johor)
+- Removed stop: Simpang Jalan Penyiaran 51 (04375, mybas-johor)
+- Removed stop: Kelab Sukan dan Rekreasi Taman Universit (04377, mybas-johor)
+- Removed stop: Kawasan Perindustrian Taman Universiti (04378, mybas-johor)
+- Removed stop: ZY Motorsport (05515, mybas-johor)
+- Removed stop: Opp ZY Motorsport (08643, mybas-johor)
+- Removed stop: Taman Pulai Flora (10310, mybas-johor)
+- Removed stop: SImpang Jalan Kemuliaan 9 (10317, mybas-johor)
+- Removed stop: Opp Taman Pulai Flora (11149, mybas-johor)
+- Removed stop: Opp U Mall (11532, mybas-johor)
+- Removed stop: Pangsapuri Meranti (11533, mybas-johor)
+- Removed stop: Opp Taman Awam MBIP Taman U (11534, mybas-johor)
+- Removed stop: Taman Awam MBIP Taman U (11535, mybas-johor)
+- Removed stop: AEON Taman Universiti (11573, mybas-johor)
+- Removed stop: Simpang Jalan Kemuliaan 2 (12299, mybas-johor)
+- Removed stop: Simpang Jalan Penyiaran 9 (12300, mybas-johor)
+- Removed stop: Opp Kawasan Perindustrian Taman Universi (12301, mybas-johor)
+- Removed stop: Opp Perpustakaan Awam Taman Universiti (12302, mybas-johor)
+- Route J10 (mybas-johor:J10CWLMYJB), To JB Sentral - Terminal Kota Tinggi 1.0: timetable, travel time changed
+- Route J10 (mybas-johor:J10CWLMYJB), To Terminal Kota Tinggi - JB Sentral 1.0: timetable, travel time changed
+- Route J13 (mybas-johor:J13CWLMYJB), To JB Sentral - Larkin Sentral via Mahmoodiah: timetable changed
+- Route J13 (mybas-johor:J13CWLMYJB), To Larkin Sentral - JB Sentral via Mahmoodiah: timetable changed
+- Route J31 (mybas-johor:J31CWLMYJB): new direction To JB Sentral - Taman Pulai Indah 5.0
+- Route J31 (mybas-johor:J31CWLMYJB): new direction To Taman Pulai Indah - JB Sentral 5.0
+- Route J31 (mybas-johor:J31CWLMYJB): removed direction To JB Sentral - Taman Pulai Indah 4.0
+- Route J31 (mybas-johor:J31CWLMYJB): removed direction To Taman Pulai Indah - JB Sentral 4.0
+- Route J32 (mybas-johor:J32CWLMYJB), To Flat Tman Selesa Jaya - JB Sentral 2.0: timetable changed
+- Route J32 (mybas-johor:J32CWLMYJB), To JB Sentral - Flat Tman Selesa Jaya 2.0: timetable changed
+- Route J34 (mybas-johor:J34CWLMYJB), To Hab Sutera Mall - JB Sentral: timetable changed
+- Route J34 (mybas-johor:J34CWLMYJB), To JB Sentral - Hab Sutera Mall: timetable changed
+- Route J42 (mybas-johor:J42CWLMYJB), To Pendas - Terminal Gelang Patah 2.0: timetable changed
+- Route J42 (mybas-johor:J42CWLMYJB), To Terminal Gelang Patah - Pendas 2.0: timetable changed
+
+## 2027-01-01: seremban
+
+- Route N51 (mybas-seremban-a:N51), To DESARIA: timetable changed
+- Route N51 (mybas-seremban-a:N51), To NILAI SENTRAL: timetable changed
+
+## 2027-01-01: kuala-terengganu
+
+- Route T100 (mybas-kuala-terengganu:30194), To T100: timetable changed
+- Route T10 (mybas-kuala-terengganu:30260), To T10: timetable changed
+- Route T20 (mybas-kuala-terengganu:30261), To T20: timetable changed
+- Route T30 (mybas-kuala-terengganu:30262), To T30: timetable changed
+- Route T11A (mybas-kuala-terengganu:30375), To T11A: timetable changed
+- Route T11B (mybas-kuala-terengganu:30376), To T11B: timetable changed
+- Route T22 (mybas-kuala-terengganu:30377), To T22: timetable changed
+- Route T21 (mybas-kuala-terengganu:30378), To T21: timetable changed
+- Route T31 (mybas-kuala-terengganu:30382), To T31: timetable changed
+
+## 2027-01-01: kangar-alor-setar
+
+- Route R102 (mybas-kangar:30268), To R102: timetable changed
+- Route R14 (mybas-kangar:30271), To R14: timetable changed
+- Route R13 (mybas-kangar:30272), To R13: timetable changed
+- Route R12 (mybas-kangar:30273), To R12: timetable changed
+- Route R11 (mybas-kangar:30274), To R11: timetable changed
+- Route R10 (mybas-kangar:30275), To R10: timetable changed
+- Route R104 (mybas-kangar:30380), To R104: timetable changed
+
+## 2027-01-01: penang
+
+- Route 201 (rapid-bus-penang:30000005), To JETI - PAYA TERUBONG: travel time changed
+- Route 202 (rapid-bus-penang:30000006), To JETI - PAYA TERUBONG: travel time changed
+- Route 202 (rapid-bus-penang:30000006), To PAYA TERUBONG - JETI: travel time changed
+- Route 203 (rapid-bus-penang:30000007), To AIR ITAM - JETI: travel time changed
+- Route 203 (rapid-bus-penang:30000007), To JETI - AIR ITAM: travel time changed
+- Route 301 (rapid-bus-penang:30000010), To JETI - RELAU: travel time changed
+- Route 302 (rapid-bus-penang:30000012), To BATU MAUNG - JETI: travel time changed
+- Route 304 (rapid-bus-penang:30000014), To BKT.GEDUNG - GURNEY: travel time changed
+- Route 304 (rapid-bus-penang:30000014), To GURNEY- BKT.GEDUNG: travel time changed
+- Route 306 (rapid-bus-penang:30000016), To AIRPORT- HOSPITAL: travel time changed
+- Route 306 (rapid-bus-penang:30000016), To HOSPITAL- AIRPORT: travel time changed
+- Route 601 (rapid-bus-penang:30000026), To P.SENTRAL - KEPALA BATAS: travel time changed
+- Route 605 (rapid-bus-penang:30000031), To PENANG SENTRAL - PEKAN DARAT: travel time changed
+- Route 703 (rapid-bus-penang:30000038), To PG SENTRAL - SEBERANG JAYA: travel time changed
+- Route 802 (rapid-bus-penang:30000043), To BM - NIBONG TEBAL: travel time changed
+- Route 802 (rapid-bus-penang:30000043), To NIBONG TEBAL - BM: travel time changed
+- Route 11 (rapid-bus-penang:30000048), To JETI - BATU LANCHANG: travel time changed
+
+## 2027-01-01: klang-valley
+
+- Renamed stop 1006348 (rapid-bus-kl): BD307 TAMAN GEMBIRA → BD307 GATEWAY KLANG
+- Renamed stop 1007777 (rapid-bus-kl): IPD KLANG SELATAN → BALAI POLIS TRAFIK KLANG
+- Renamed stop 1007778 (rapid-bus-kl): BD352 GATEWAY KLANG → BD352 TAMAN GEMBIRA (SELATAN)
+- Renamed stop 1007779 (rapid-bus-kl): BD357 TAMAN PALM GROVE (UTARA) → BD357 TAMAN GEMBIRA (UTARA)
+- Route T812 (rapid-bus-mrtfeeder:30000011), To MRT BANDAR UTAMA - TAMAN TUN DR ISMAIL (NORTH) / KG SG PENCHALA: travel time changed
+- Route T815 (rapid-bus-mrtfeeder:30000016), To MRT PHILEO DAMANSARA - UNIVERSITI MALAYA: travel time changed
+- Route T818 (rapid-bus-mrtfeeder:30000027), To DESA SRI HARTAMAS - MRT SEMANTAN: travel time changed
+- Route T400 (rapid-bus-mrtfeeder:30000057), To MRT COCHRANE - BANDAR TUN RAZAK: travel time changed
+- Route T802 (rapid-bus-mrtfeeder:30000060), To MRT KWASA SENTRAL - SUBANG BESTARI: travel time changed
+- Route T803 (rapid-bus-mrtfeeder:30000067), To MRT KWASA SENTRAL - SUBANG SURIA: timetable, travel time changed
+- Route T305 (rapid-bus-mrtfeeder:30000097), To MRT TAMAN MIDAH PINTU B - SRI NILAM: travel time changed
+- Route T462 (rapid-bus-mrtfeeder:30000101), To MRT KAJANG PINTU A - SEKSYEN 8 BANGI: travel time changed
+- Route T463 (rapid-bus-mrtfeeder:30000102), To MRT KAJANG PINTU A - BANGI SEKSYEN 4: travel time changed
+- Route T810 (rapid-bus-mrtfeeder:30000105), To MRT MUTIARA DAMANSARA - BUKIT LANJAN: timetable changed
+- Route T457 (rapid-bus-mrtfeeder:30000115), To MRT STADIUM KAJANG PINTU A - PRIMA SAUJANA: travel time changed
+- Route T458 (rapid-bus-mrtfeeder:30000116), To MRT STADIUM KAJANG PINTU A - TAMAN INDAH: travel time changed
+- Route T460 (rapid-bus-mrtfeeder:30000118), To MRT STADIUM KAJANG - BANDAR TEKNOLOGI: timetable changed
+- Route T100 (rapid-bus-mrtfeeder:30000120), To MRT SUNGAI BULOH - MASJID HOSPITAL SUNGAI BULOH: travel time changed
+- Route T101 (rapid-bus-mrtfeeder:30000121), To MRT SUNGAI BULOH - BUKIT RAHMAN PUTRA: timetable changed
+- Route T102 (rapid-bus-mrtfeeder:30000122), To MRT SUNGAI BULOH - AMAN PUTRI: timetable changed
+- Route T105 (rapid-bus-mrtfeeder:30000124), To MRT SUNGAI BULOH - TAMAN IMPIAN INDAH: travel time changed
+- Route T807 (rapid-bus-mrtfeeder:30000125), To MRT SURIAN - ARA DAMANSARA: travel time changed
+- Route T801 (rapid-bus-mrtfeeder:30000130), To MRT KWASA SENTRAL - SEKSYEN 6. 7. 8. 9 KOTA DAMANSARA: travel time changed
+- Route T107 (rapid-bus-mrtfeeder:30000133), To MRT SRI DAMANSARA SENTRAL - TAMAN WANGSA PERMAI: travel time changed
+- Route T109 (rapid-bus-mrtfeeder:30000135), To MRT SRI DAMANSARA SENTRAL - DESA PARKCITY: travel time changed
+- Route T103 (rapid-bus-mrtfeeder:30000145), To MRT DAMANSARA DAMAI - SUTERA DAMANSARA: timetable changed
+- Route T180 (rapid-bus-mrtfeeder:30000147), To MRT SENTUL BARAT - BANDAR BARU SENTUL/TAMAN DATO SENU: travel time changed
+- Route T585 (rapid-bus-mrtfeeder:30000161), To MRT KUCHAI - TAMAN DESA: travel time changed
+- Route T568 (rapid-bus-mrtfeeder:30000166), To MRT UPM - DE CENTRUM MALL: travel time changed
+- Route T566 (rapid-bus-mrtfeeder:30000167), To MRT UPM - TAMAN BUKIT SERDANG/UNIVERSITI INDAH: travel time changed
+- Route T154 (rapid-bus-mrtfeeder:30000185), To MRT SUNGAI BULOH - KUANG: travel time changed
+- Route T465 (rapid-bus-mrtfeeder:30000187), To MRT STADIUM KAJANG - JADE HILLS: travel time changed
+
 ## 2026-12-31: klang-valley
 
 - Route SA08 (rapid-bus-kl:S4080), To SJ533 LRT ALAM MEGAH: timetable, travel time changed
