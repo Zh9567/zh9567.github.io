@@ -1,5 +1,102 @@
 # Bus data changes
 
+## 2027-01-02: kuching
+
+- Route Q01 (mybas-kuching:30395), To Q01: timetable, route path changed
+- Route Q10 (mybas-kuching:30399), To Q10: timetable, route path changed
+- Route Q05 (mybas-kuching:30401), To Q05: timetable, route path changed
+- Route Q06 (mybas-kuching:30402), To Q06: timetable, route path changed
+- Route Q07 (mybas-kuching:30403), To Q07: timetable, route path changed
+- Route Q08 (mybas-kuching:30404), To Q08: timetable, route path changed
+- Route Q09 (mybas-kuching:30405), To Q09: timetable, route path changed
+- Route Q11 (mybas-kuching:30449), To Q11: route path changed
+- Route Q12 (mybas-kuching:30450), To Q12: route path changed
+- Route Q13 (mybas-kuching:30452), To Q13: timetable, route path changed
+- Route Q14 (mybas-kuching:30453), To Q14: timetable, route path changed
+- Route Q16 (mybas-kuching:30454), To Q16: timetable, route path changed
+- Route Q15 (mybas-kuching:30455), To Q15: timetable, route path changed
+
+## 2027-01-02: seremban
+
+- Renamed stop T71 (mybas-seremban-b): PEKAN TITI → KAMPUNG BARU PETALING
+- Moved stop: KAMPUNG BARU PETALING (T71, mybas-seremban-b) by 5577 m
+- Renamed stop T71R (mybas-seremban-b): PEKAN TITI → KAMPUNG BARU PETALING
+- Moved stop: KAMPUNG BARU PETALING (T71R, mybas-seremban-b) by 5577 m
+- Removed route: N71 (mybas-seremban-b:N71)
+- Route N50 (mybas-seremban-a:N50), To NILAI SENTRAL: timetable changed
+- Route N50 (mybas-seremban-a:N50), To TERMINAL ONE: timetable changed
+- Route N51 (mybas-seremban-a:N51), To DESARIA: timetable changed
+- Route N51 (mybas-seremban-a:N51), To NILAI SENTRAL: timetable changed
+- Route N53 (mybas-seremban-b:N53), To TERMINAL ONE: timetable changed
+- Route N53 (mybas-seremban-b:N53), To TERMINAL PORT DICKSON: timetable changed
+
+## 2027-01-02: ipoh
+
+- Renamed stop T31X (mybas-ipoh): TOKONG CINA → SMJKC YUK CHOI
+- Moved stop: SMJKC YUK CHOI (T31X, mybas-ipoh) by 1287 m
+- Renamed stop T31XR (mybas-ipoh): TOKONG CINA → SMJKC YUK CHOI
+- Moved stop: SMJKC YUK CHOI (T31XR, mybas-ipoh) by 1287 m
+- Removed route: A31X (mybas-ipoh:A31X)
+- Route A35 (mybas-ipoh:A35), To PENGKALAN SENTOSA: timetable changed
+- Route A35 (mybas-ipoh:A35), To STESEN BAS MEDAN KIDD: timetable changed
+
+## 2027-01-02: kuala-terengganu
+
+- Route T100 (mybas-kuala-terengganu:30194), To T100: timetable, route path changed
+- Route T10 (mybas-kuala-terengganu:30260), To T10: timetable, route path changed
+- Route T20 (mybas-kuala-terengganu:30261), To T20: timetable, route path changed
+- Route T30 (mybas-kuala-terengganu:30262), To T30: timetable, route path changed
+- Route T11A (mybas-kuala-terengganu:30375), To T11A: route path changed
+- Route T11B (mybas-kuala-terengganu:30376), To T11B: timetable, route path changed
+- Route T22 (mybas-kuala-terengganu:30377), To T22: timetable, route path changed
+- Route T21 (mybas-kuala-terengganu:30378), To T21: timetable, route path changed
+- Route T31 (mybas-kuala-terengganu:30382), To T31: timetable, route path changed
+
+## 2027-01-02: kota-bharu
+
+- Route D10 (mybas-kota-bharu:30425), To D10: route path changed
+- Route D11 (mybas-kota-bharu:30426), To D11: route path changed
+- Route D12 (mybas-kota-bharu:30427), To D12: route path changed
+- Route D13 (mybas-kota-bharu:30428), To D13: route path changed
+- Route D20 (mybas-kota-bharu:30429), To D20: route path changed
+- Route D21 (mybas-kota-bharu:30430), To D21: route path changed
+- Route D30 (mybas-kota-bharu:30431), To D30: route path changed
+- Route D31 (mybas-kota-bharu:30432), To D31: route path changed
+- Route D32 (mybas-kota-bharu:30433), To D32: route path changed
+- Route D40 (mybas-kota-bharu:30434), To D40: route path changed
+- Route D50 (mybas-kota-bharu:30435), To D50: route path changed
+- Route D51 (mybas-kota-bharu:30436), To D51: route path changed
+- Route D52 (mybas-kota-bharu:30437), To D52: route path changed
+- Route D60 (mybas-kota-bharu:30438), To D60: route path changed
+- Route D61 (mybas-kota-bharu:30439), To D61: route path changed
+- Route D62 (mybas-kota-bharu:30440), To D62: route path changed
+
+## 2027-01-02: kangar-alor-setar
+
+- Route K10 (mybas-alor-setar:30407), To K10: route path changed
+- Route K20 (mybas-alor-setar:30408), To K20: route path changed
+- Route K30 (mybas-alor-setar:30409), To K30: route path changed
+- Route K40 (mybas-alor-setar:30410), To K40: route path changed
+- Route K41 (mybas-alor-setar:30411), To K41: route path changed
+- Route K50 (mybas-alor-setar:30412), To K50: route path changed
+- Route K51 (mybas-alor-setar:30413), To K51: route path changed
+- Route K52 (mybas-alor-setar:30414), To K52: route path changed
+- Route K60 (mybas-alor-setar:30415), To K60: route path changed
+- Route K61 (mybas-alor-setar:30416), To K61: route path changed
+- Route K62 (mybas-alor-setar:30417), To K62: route path changed
+- Route K63 (mybas-alor-setar:30418), To K63: route path changed
+- Route K100(O) (mybas-alor-setar:30419), To K100(O): route path changed
+- Route K100(I) (mybas-alor-setar:30424), To K100(I): route path changed
+- Route R102 (mybas-kangar:30268), To R102: timetable, route path changed
+- Route R15 (mybas-kangar:30270), To R15: route path changed
+- Route R14 (mybas-kangar:30271), To R14: timetable, route path changed
+- Route R13 (mybas-kangar:30272), To R13: timetable, route path changed
+- Route R12 (mybas-kangar:30273), To R12: timetable, route path changed
+- Route R11 (mybas-kangar:30274), To R11: timetable, route path changed
+- Route R10 (mybas-kangar:30275), To R10: timetable, route path changed
+- Route R104 (mybas-kangar:30380), To R104: timetable, route path changed
+- Route R105 (mybas-kangar:30381), To R105: route path changed
+
 ## 2027-01-01: johor
 
 - New stop: Opp AEON Taman Universiti 2 (04197, mybas-johor)
